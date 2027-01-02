@@ -1,0 +1,3 @@
+slovnik.bin: slovenský slovník na kontrolu pravopisu.
+Tvaroslovie: LanguageTool (https://languagetool.org), Zdenko Podobný podľa údajov Slovenského národného korpusu, licencia LGPL 2.1.
+Pravopis: hunspell-sk (https://github.com/sk-spell/hunspell-sk), licencia GPL 2.0 / LGPL 2.1 / MPL 1.1.

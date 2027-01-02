@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<title>Teória a metodika tanca</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data: blob:;connect-src 'self' https://api.github.com;worker-src 'self' blob:;frame-src https://www.youtube-nocookie.com;object-src 'none';base-uri 'none'">
+<link rel="icon" href="spicky.png">
+<style>@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(f/open-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(f/open-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(f/playfair-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(f/playfair-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{color-scheme:light;--paper:#f7f1e2;--card:#fffdf7;--ink:#20235c;--blue:#2e3192;--soft:#5b5e8c;--line:#d9d6e0;--rose:#f3cfc8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{overflow:hidden;text-align:center;padding-top:clamp(20px,4vw,40px)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0;color:var(--blue)}
+h1{font-size:clamp(32px,6.4vw,52px);text-wrap:balance}
+header p{margin:8px 0 0;color:var(--soft)}
+header img{display:block;width:100%;max-width:1000px;height:auto;margin:clamp(4px,1vw,12px) auto 0;mix-blend-mode:multiply}
+.blue{background:var(--blue);padding-block:16px}
+.find{position:relative;max-width:640px;margin:auto}
+.find input{width:100%;height:52px;border:0;border-radius:26px;padding:0 52px 0 24px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+.find input::placeholder{color:#6b6d92}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--blue);font-size:26px;line-height:1;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+nav a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 10px 14px;background:var(--card);border:2px solid transparent;border-radius:18px;color:var(--ink);text-decoration:none}
+nav a[aria-current]{border-color:var(--blue)}
+nav img{height:104px;width:100%;object-fit:contain;mix-blend-mode:multiply}
+nav b{font:600 22px/1.2 "Playfair Display",Georgia,serif;color:var(--blue);margin-top:8px}
+nav span{font-size:14px;line-height:1.35;color:var(--soft)}
+main{padding-block:0 48px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin:32px 0 10px}
+h2{font-size:clamp(26px,4vw,34px)}
+.top p{margin:0;font-size:14px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin:24px 0 8px;padding:0 clamp(18px,5vw,64px) 0 clamp(18px,4vw,44px);border-radius:18px;overflow:hidden}
+.hero div{align-self:center;padding-block:22px}
+.hero h2{font-size:clamp(32px,6vw,52px)}
+.hero p{margin:6px 0 0;font-size:17px;max-width:34ch}
+.hero .s{font-size:14px;color:#474a78}
+.hero img{height:clamp(190px,30vw,270px);width:auto;mix-blend-mode:multiply;margin-top:12px}
+h3{font:600 clamp(21px,3vw,25px)/1.2 "Playfair Display",Georgia,serif;color:var(--blue);margin:28px 4px 10px}
+.mat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:12px;min-height:128px;padding:14px clamp(14px,3vw,36px);border:2px solid transparent;border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
+.mat[aria-current]{border-color:var(--blue)}
+.mat b{display:block;font:600 clamp(25px,4vw,34px)/1.1 "Playfair Display",Georgia,serif;color:var(--blue)}
+.mat span span{display:block;margin-top:4px;font-size:15px}
+.mat i{display:flex;align-items:center;gap:6px}
+.mat img{height:92px;width:auto;mix-blend-mode:multiply}
+.aid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.aid section,.tick{background:var(--card);border-radius:18px;padding:18px 20px}
+.aid h3{margin:0 0 8px}.aid p{margin:0 0 12px}
+.aid section ol{background:none;border-radius:0;padding:0;counter-reset:k;overflow:visible}
+.aid section li{display:block;border:0;padding:3px 0 3px 30px;position:relative;counter-increment:k}
+.aid section li::before{content:counter(k);position:absolute;left:0;font:600 18px/1.4 "Playfair Display",Georgia,serif;color:var(--blue);font-variant-numeric:lining-nums}
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tick{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 14px;padding:0 20px 0 0;overflow:hidden}
+.tick>.n{grid-row:1/9;display:grid;justify-content:center;align-content:start;padding-top:20px;font-size:27px;background:#e4dcf3;height:100%;border-right:2px dashed var(--paper)}
+.tick>.t{padding-top:18px;font-size:17px}
+.tick .a{margin:10px 0 2px}
+.tick .m{grid-column:2}.tick .m,.aid .m{margin-top:8px}
+.soon{background:#fbf7ec}.soon>.n{background:#efe9f4}
+details{padding:2px 0 14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:10px}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details h4{margin:10px 0 4px;font-size:15px}
+details li{display:list-item;padding:3px 0;border:0}
+details ul{margin:0;padding-left:18px;font-size:15px}
+.ls{display:grid;gap:2px}
+.ls>*{display:block;text-align:left;min-height:44px;padding:9px 0;border:0;background:none;color:var(--blue);font:600 15px/1.4 "Open Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#list h3.mi{display:flex;align-items:center;gap:14px;margin-top:36px}.mi img{width:64px;height:60px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.bk{display:flex;gap:18px;align-items:center;padding:18px;background:var(--card);border-radius:18px}.bk img{width:128px;height:auto;flex:none;border-radius:8px;box-shadow:0 3px 12px #20235c2e}
+#list .bk h3{margin:0}.bk p{margin:4px 0}.bk small{color:var(--soft)}.bk .a{flex-wrap:wrap;justify-content:flex-start;margin-top:12px}
+#fin[src^=spolu]{height:auto;width:min(100%,760px)}
+#fin{display:block;height:clamp(230px,38vw,330px);width:auto;max-width:100%;object-fit:contain;margin:44px auto 0;mix-blend-mode:multiply}
+.vks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vk{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden}.vk>a{display:block;background:#dcd8e6;aspect-ratio:4/3}.vk i{display:block;width:100%;height:100%;background-size:700% 500%}
+.vk div{padding:12px 14px 0}.vk h4{margin:0;font:600 20px/1.2 "Playfair Display",Georgia,serif;color:var(--blue)}.vk p{margin:4px 0 0;font-weight:600;font-size:15px;line-height:1.35}.vk small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.vk .a.a{margin:auto 0 0;padding:12px 14px 14px}.vk .a>*{flex:1 1 auto;padding:0 12px}
+.vy{display:flex;gap:8px;margin:4px 0 14px}.vy a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid var(--blue);border-radius:22px;color:var(--blue);font-weight:600;text-decoration:none}.vy a[aria-current]{background:var(--blue);color:#fff}
+.last{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:20px;padding:12px 18px;background:var(--card);border-radius:18px}
+.last span{flex:1 1 220px}.last small{display:block;font-size:14px;color:var(--soft)}.last b{font-weight:600}
+ol{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden}
+li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.n{font:600 24px/1 "Playfair Display",Georgia,serif;color:var(--blue);font-variant-numeric:lining-nums}
+.t{font-weight:600;line-height:1.35}
+.t small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.a{display:flex;gap:8px;flex-wrap:wrap}
+.a>*{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:22px;font:600 15px/1 "Open Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--blue);color:var(--blue);background:none;white-space:nowrap}
+.a .p{background:var(--blue);color:#fff}
+.a button:disabled{opacity:.65;cursor:default}
+.m{grid-column:2/-1;margin:2px 0 4px;font-size:15px;color:var(--ink);background:var(--rose);border-radius:10px;padding:8px 12px}
+.m a{color:var(--blue);font-weight:600}
+.none{text-align:center;padding:28px 16px;background:var(--card);border-radius:18px}
+.none img{width:170px;mix-blend-mode:multiply}
+.none p{margin:8px 0 0}
+footer{background:var(--blue);color:#fff}
+footer .w{display:flex;gap:20px;align-items:center;padding-block:22px}
+footer p{margin:0;font-size:15px;max-width:62ch}
+footer a{color:#fff;font-weight:600}
+footer i{flex:none;width:120px;height:88px;border-radius:14px;background:var(--paper);display:grid;place-items:center}
+footer img{width:100px;mix-blend-mode:multiply}
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#e9e6f0;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;background:var(--blue);color:#fff;padding:6px max(10px,env(safe-area-inset-right,0px)) 6px 16px}
+.bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button{min-width:44px;height:44px;padding:0 12px;border:0;border-radius:22px;background:none;color:#fff;font:600 16px/1 "Open Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.bar button:hover{background:#ffffff26}.bar .g{font-size:24px}
+#pg{flex:1;overflow:auto;padding:12px 8px 40px;overscroll-behavior:contain}
+#pg canvas,#pg div{display:block;margin:0 auto 12px;background:#fff}
+#pg div canvas{margin:0}#pg div a{position:absolute;border-radius:6px}#pg div a:hover{background:rgba(46,49,146,.12)}#pg div a:focus-visible{outline:3px solid var(--blue)}
+#pg p{text-align:center;padding:30px 16px;margin:0}
+:focus-visible{outline:3px solid #e58b7d;outline-offset:2px}
+@media(max-width:720px){
+ .hero img[data-y=h],.hero img[data-y=v]{width:clamp(120px,38vw,220px);height:auto;margin-bottom:12px}
+ .vks{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.vk h4{font-size:18px}.vk .a.a{padding:10px 10px 12px}.vk div{padding-inline:12px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav img{height:84px}
+ header img{width:112%;margin-left:-6%;max-width:none}
+ li{grid-template-columns:40px minmax(0,1fr);padding:14px}
+ #fs{display:none}
+ .aid,.tix{grid-template-columns:minmax(0,1fr)}.tick{grid-template-columns:50px minmax(0,1fr);gap:2px 12px;padding-right:14px}.tick .a{grid-column:2}.mat img{height:74px}.mat img+img+img{display:none}
+ .a{grid-column:1/-1;margin-top:6px}.a>*{flex:1 0 auto;padding:0 12px}.m{grid-column:1/-1}
+}
+#home{color:inherit;text-decoration:none}#home:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#hero,#nav{scroll-margin-top:12px}.up{font:inherit;font-size:15px;font-weight:600;min-height:44px;margin-top:10px;padding:8px 18px;border:1.5px solid currentColor;border-radius:99px;background:#fffdf8;color:#2e3192;cursor:pointer}.upp{text-align:center;margin:20px 0 0}
+
+.ok{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15px;font-weight:600;color:var(--blue);cursor:pointer;white-space:nowrap}
+.ok input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--blue);border-radius:50%;background:#fff;cursor:pointer}
+.ok input:checked{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 7-8'/%3E%3C/svg%3E") center/26px}
+#list>ol>li{grid-template-columns:52px minmax(0,1fr) auto auto;column-gap:18px}
+.tick .ok{margin-left:4px}.a{align-items:center}
+.aid{align-items:start}
+#in{max-width:560px;margin:clamp(24px,5vw,44px) auto 56px;padding:clamp(24px,5vw,40px);border-radius:18px;background:var(--card);text-align:center}
+#in p{margin:8px 0 18px}#in h2{font-size:clamp(28px,5vw,36px)}
+#in input[type=password],#in input[type=text]{width:100%;height:56px;border:2px solid var(--blue);border-radius:28px;padding:0 24px;font:inherit;font-size:18px;text-align:center;background:#fff;color:var(--ink)}
+#in .ok{margin-top:6px;font-weight:400}
+#in button{display:block;width:100%;height:54px;margin-top:12px;border:0;border-radius:27px;background:var(--blue);color:#fff;font:700 17px/1 "Open Sans",system-ui,sans-serif;cursor:pointer}
+#in button:disabled{opacity:.65}#in .m{margin:14px 0 0}
+@media(max-width:720px){#list>ol>li{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px}#list>ol>li .ok{grid-column:3;grid-row:1}.a>.ok{flex:0 0 auto;border:0;padding:0 4px;justify-content:flex-start}}
+.a>.ok{border:0;padding:0;border-radius:0}
+.vk>a{background:#dcd8e6}.vk i{background-size:700% 500%}.vy{flex-wrap:wrap}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.az button{min-width:44px;height:44px;padding:0;border:0;border-radius:22px;background:none;color:var(--blue);font:700 17px/1 "Open Sans",system-ui,sans-serif;cursor:pointer}.az button:hover{background:var(--card)}
+#list h3[data-l]{scroll-margin-top:16px}
+#list h3.mi{display:flex;align-items:center;gap:14px;margin-top:36px}.mi img{width:64px;height:60px;object-fit:contain;flex:none;mix-blend-mode:multiply}
+#kk{max-width:min(92vw,420px);height:max-content;margin:auto;padding:24px;border:0;border-radius:18px;background:var(--card);color:inherit}#kk::backdrop{background:#20235c80}#kk h3{margin:0 0 8px}#kk p{margin:0 0 16px}#kk .a{justify-content:flex-start;flex-wrap:wrap}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.bk{display:flex;gap:18px;align-items:center;padding:18px;background:var(--card);border-radius:18px}.bk img{width:128px;height:auto;flex:none;border-radius:8px;box-shadow:0 3px 12px #20235c2e}
+#list .bk h3{margin:0}.bk p{margin:4px 0}.bk small{color:var(--soft)}.bk .a{flex-wrap:wrap;justify-content:flex-start;margin-top:12px}
+#fin[src^=spolu]{height:auto;width:min(100%,760px)}
+#fin{display:block;height:clamp(230px,38vw,330px);width:auto;max-width:100%;object-fit:contain;margin:44px auto 0;mix-blend-mode:multiply}
+#list h3.pis{display:flex;align-items:center;gap:16px;margin:36px 4px 14px}
+.pis img{height:clamp(104px,16vw,136px);width:auto;mix-blend-mode:multiply}
+.az button{min-width:56px;height:60px;border-radius:12px}.az img{display:block;height:52px;width:auto;margin:auto;mix-blend-mode:multiply}
+.pis::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#c19a4b,transparent)}
+.pis small{font:400 15px "Open Sans",system-ui,sans-serif;color:var(--soft)}
+@media(max-width:720px){#list>ol .a:has([data-r$="/o"]){display:grid;grid-template-columns:1fr 1fr}}
+
+#cab{max-width:1080px;padding-bottom:110px}
+#cab section,#cab form{background:var(--card);border-radius:18px;padding:20px;margin-top:14px}
+#cab form{max-width:640px;margin:24px auto 0}
+#cab h2{font-size:25px;margin-bottom:8px}#cab p{margin:0 0 12px}#cab ol{list-style:decimal;margin:0 0 14px;padding-left:22px;border-radius:0;overflow:visible}#cab ol li{display:list-item;padding:3px 0;border:0}#cab a{color:var(--blue);font-weight:600}
+#cab label{display:block;font-weight:600;margin:12px 0 4px}
+#cab input[type=text],#cab input[type=email],#cab input[type=password]{width:100%;height:48px;border:1.5px solid var(--blue);border-radius:12px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+#cab button,#cab .b,#k-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--blue);border-radius:22px;background:none;color:var(--blue);font:600 15px/1.1 "Open Sans",system-ui,sans-serif;cursor:pointer}
+#cab .p{background:var(--blue);color:#fff}#cab button:disabled,#k-bar button:disabled{opacity:.55;cursor:default}
+#cab .m{padding:10px 14px;margin:14px 0 0}#cab .good{background:#d9e6d3}
+#cab .r{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#cab .r .a{margin:0}#cab a.b{text-decoration:none}#cab .r small{grid-column:2/-1;color:var(--soft)}#cab .r small:empty{display:none}#cab .r.new small,#cab .r.gone small{color:#8a2f22;font-weight:600}#cab .r.gone input{text-decoration:line-through;opacity:.5}
+#cab .r input[data-n]{text-align:center;padding:0 4px}
+#cab .b{margin:0;position:relative}#cab .b input{position:absolute;opacity:0;width:1px;height:1px}#cab .b:focus-within{outline:3px solid #e58b7d;outline-offset:2px}
+#cab .row{display:flex;gap:8px;flex-wrap:wrap}#cab .row input{flex:1 1 240px;width:auto}
+#k-bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--blue);color:#fff;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--paper)}
+#k-bar .kw{max-width:1080px;margin:auto;padding-inline:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#k-bar span{flex:1 1 180px}#k-bar button{border-color:#fff;color:#fff}#k-bar .p{background:#fff;color:var(--blue)}
+body.pre main,body.pre #in,body.pre #find,body.edit #list,body.edit #last,body.edit #find,body.edit #in,body.edit #k-back,body.edit .own{display:none!important}
+body.edit main{padding-bottom:0}
+.own{text-align:center;margin:14px 0 0}.own a{color:var(--blue);font-weight:600}footer .own{margin:0;flex:none}footer .own a{color:#fff}
+@media(max-width:720px){#cab .r{grid-template-columns:64px minmax(0,1fr)}#cab .r .a{grid-column:1/-1}#cab .r .a>*{flex:1}#cab .r small{grid-column:1/-1}footer .w{flex-wrap:wrap}footer .w p:first-of-type{flex:1}}
+#k-t{-webkit-text-security:disc}
+#cab .b.off{opacity:.5}#cab #k-wv{font-size:13px}
+#cab label[hidden]{display:none!important}#cab select{min-height:44px;border:1.5px solid var(--blue);border-radius:22px;background:none;color:var(--blue);font:600 15px/1.1 "Open Sans",system-ui,sans-serif;padding:0 12px;max-width:100%}
+#oe{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff;color:var(--ink)}#oe[open]{display:flex;flex-direction:column}#oe .w1{background:#fff;color:var(--blue)}#oe .w1:hover{background:#eef}#oe .w1:disabled{opacity:.6}
+#oc{flex:1;overflow:auto;padding:20px max(16px,calc(50% - 440px)) 40vh;font-size:19px;line-height:1.55}
+.ep{white-space:pre-wrap;padding:5px 10px;margin:2px 0;border-radius:8px;min-height:1.55em;outline:0;overflow-wrap:anywhere}.ep:hover{background:#f6f0e1}.ep:focus{background:#fdfaf1;box-shadow:0 0 0 2px var(--blue)}.ep.ch{box-shadow:inset 4px 0 0 #e58b7d}.ep.li{margin-left:26px;position:relative}.ep.li:before{content:"•";position:absolute;left:-14px}
+.ei{text-align:center}.ei img{max-width:100%;max-height:220px;margin:6px;vertical-align:middle}#oc table{border-collapse:collapse;width:100%;margin:10px 0;table-layout:fixed}#oc td{border:1px solid #b9bcd8;vertical-align:top;padding:2px}#oc td .ep{font-size:.88em;padding:3px 6px}
+#oq{background:#f6d3cd;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}#oq[hidden]{display:none}#oq p{margin:0 8px 0 0}#oq button,#os button{min-height:44px;padding:0 16px;border:1.5px solid var(--blue);border-radius:22px;background:#fff;color:var(--blue);font:600 15px/1.1 "Open Sans",system-ui,sans-serif;cursor:pointer}
+#os{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border:1.5px solid var(--blue);border-radius:16px;padding:10px 16px;font-size:16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0003}#os[hidden]{display:none}
+@media(max-width:720px){#v .bar:has(#op:not([hidden])){flex-wrap:wrap;gap:0 2px}#v .bar:has(#op:not([hidden])) b{flex:1 0 100%}#v .bar:has(#op:not([hidden])) button{padding:0 9px;min-width:36px;font-size:15px}#oc{font-size:17px}}
+.ep.eh{font-weight:700;color:var(--blue);font-size:1.15em}
+::highlight(sk){text-decoration:underline wavy #d23b2e;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+#oa{background:#f6ead0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}#oa[hidden],#om[hidden]{display:none}#oa p{margin:0 8px 0 0}
+#om{position:fixed;z-index:8;width:max-content;max-width:min(420px,calc(100vw - 16px));background:#fff;border:1.5px solid var(--blue);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0003;display:flex;flex-wrap:wrap;gap:8px}#om p{margin:0;flex:1 0 100%;font-size:16px;line-height:1.35}
+#om button,#oa button{min-height:44px;padding:0 14px;border:1.5px solid var(--blue);border-radius:22px;background:#fff;color:var(--blue);font:600 16px/1.1 "Open Sans",system-ui,sans-serif;cursor:pointer}#om .w1{background:var(--blue);color:#fff}
+
+#cab .r .f{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}#cab .r .f[hidden]{display:none}#cab .kt{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#cab .kt p{flex:1 1 260px;margin:0}@media(max-width:720px){#cab .r .f{grid-column:1/-1}}
+#ja{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:-8px 0 4px auto;color:var(--ink);text-decoration:none;background:#fff;border:1.5px solid var(--blue);border-radius:30px;padding:5px 20px 5px 12px;min-height:48px;font-size:16px;line-height:1.2;text-align:left}#ja[hidden]{display:none}#ja img{flex:none;position:static;width:42px;height:34px;min-width:0;max-width:none;margin:0;object-fit:contain;mix-blend-mode:multiply}#ja small{display:block;color:var(--soft);font-size:13px}#ja:hover{background:#eef}
+#en{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--blue);border-radius:22px;background:#fff;color:var(--blue);font-weight:600;font-size:15px;text-decoration:none;margin-top:8px}#en[hidden],.run #en,body.me .own{display:none}#cab [data-m] i{display:none}
+@media(max-width:720px){#ja{margin:-6px auto 10px}#cab .r{grid-template-columns:52px minmax(0,1fr) 48px;gap:8px 6px}#cab .r .a:not(.f){display:contents}#cab .r [data-m]{grid-column:3;grid-row:1;padding:0;min-width:48px}#cab [data-m] span{display:none}#cab [data-m] i{display:block;font-style:normal;font-size:22px}#cab .r:not(.op):not(.gone) :is([data-o],[data-x]){display:none}#cab .r [data-o]{grid-column:1/3;grid-row:2}#cab .r [data-x]{grid-column:1/-1}#cab .r.op [data-o]{grid-column:1/-1}}
+.tr{background:var(--card);border-radius:18px;padding:clamp(20px,4vw,40px);margin-top:12px}.tr>*{max-width:62ch}
+.tr h3{margin:4px 0 12px;font-size:clamp(23px,3.4vw,32px);line-height:1.25}.tr h3:focus,.tr .ans:focus{outline:none}
+.tr p{margin:0 0 14px}.tr .tk,.tr .no{color:var(--soft);font-size:15px;margin:0 0 6px}
+.tr.mid{text-align:center}.tr.mid>*{margin-inline:auto}.tr.mid .a{justify-content:center}.tr.mid>img{display:block;height:110px;mix-blend-mode:multiply}
+.tr .big{min-height:52px;padding:0 26px;font-size:17px}
+.bar2{height:8px;border-radius:4px;background:#e4dcf3;overflow:hidden;margin:10px 0 18px}.bar2 i{display:block;height:100%;background:var(--blue)}
+.ans{border-top:1px solid var(--line);padding-top:16px;margin-bottom:14px}.ans p{margin:0 0 10px}.ans ul,.rep{list-style:disc;margin:0 0 10px;padding-left:22px}.ans ul li,.rep li{display:list-item;border:0;padding:2px 0}.rep{text-align:left}
+.tr .hw{font-weight:600;margin:18px 0 8px}.gr button:nth-child(1){background:#d9e6d3}.gr button:nth-child(2){background:#fbeecb}.gr button:nth-child(3){background:var(--rose)}
+.sc{font:600 52px/1 "Playfair Display",Georgia,serif;color:var(--blue);font-variant-numeric:lining-nums}
+.tr .end{margin-top:22px;margin-bottom:0}.tr.mid .end{text-align:center}.end button{border:0;background:none;padding:12px 0;min-height:44px;color:var(--blue);font:600 15px/1 "Open Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:480px){.gr button{flex:1 1 100%}}
+/* while a topic is running only the question is on the page */
+#app.run #nav,#app.run .mat,#app.run #last{display:none}#app.run{min-height:100vh}
+
+.hm label{display:block;font-weight:600;margin-bottom:8px}.hm select{width:100%;max-width:100%;min-height:50px;padding:0 12px;font:16px "Open Sans",system-ui,sans-serif;border:1.5px solid var(--blue);border-radius:12px;background:#fff;color:inherit;margin-bottom:16px;text-overflow:ellipsis}
+.hm .a{flex-wrap:wrap;justify-content:flex-start}
+.hk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}.hk button{text-align:left;border:0;border-radius:18px;background:var(--card);padding:16px 18px;font:15px/1.4 "Open Sans",system-ui,sans-serif;color:var(--soft);cursor:pointer;min-height:84px}.hk b{display:block;font:600 20px/1.3 "Playfair Display",Georgia,serif;color:var(--blue);font-variant-numeric:lining-nums}.hk small{display:block;margin-top:4px}
+@media(max-width:480px){.hk{grid-template-columns:1fr 1fr;gap:10px}.hk button{padding:14px}.hk b{font-size:18px}}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none}.pr>div{display:grid;gap:10px;grid-auto-rows:1fr}
+.pr button,.hl button{position:relative;font:600 15px/1.35 "Open Sans",system-ui,sans-serif;text-align:left;min-height:56px;padding:10px 12px;border:1.5px solid #c9c4dc;border-radius:12px;background:#fff;color:#20235c;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.pr button{display:flex;align-items:center;gap:8px}
+.hl{display:grid;gap:10px;margin-bottom:14px}.hl button{display:flex;align-items:center;gap:12px}
+.pr i,.hl i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #c9c4dc;font-style:normal;font-size:14px}
+.pr .on,.hl .on{border-color:var(--blue);background:#e4e6fa;box-shadow:inset 0 0 0 1px var(--blue)}.hl .on i,.pr .yes i{background:var(--blue);border-color:var(--blue);color:#fff}
+.pr .yes,.hl .yes{background:#d9e6d3;border-color:#5d8a4c;opacity:1}.pr .yes i{background:#3f6b30;border-color:#3f6b30}.pr .bad,.hl .bad{background:var(--rose);border-color:#b4434f}.hl button:disabled{opacity:1;color:#20235c;cursor:default}.pr button:disabled{color:#20235c;cursor:default}
+.say{min-height:52px;margin:14px 0;padding:12px 14px;border-radius:12px;background:#f1eef8}.say.good{background:#e6efe1}.say.miss{background:#fbe6e8}
+.it{font:600 24px/1.3 "Playfair Display",Georgia,serif;color:var(--blue);padding:16px;border-radius:14px;background:#e4dcf3;font-variant-numeric:lining-nums}.it small{display:block;font:14px "Open Sans",system-ui,sans-serif;color:var(--soft);margin-bottom:4px}
+@media(min-width:700px){.hl.gp{grid-template-columns:1fr 1fr}}
+.tr .tl{list-style:none;margin:0 0 14px;padding:0}.tr .tl li{display:flex;gap:14px;border:0;border-left:4px solid #5d8a4c;padding:8px 0 8px 14px;margin:0 0 6px;background:none}.tr .tl li.bad{border-color:#b4434f}.tl b{flex:0 0 104px;color:var(--blue)}.tl small{display:block;color:#8f2f3b}
+.sk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:14px;max-width:none}.sk>div{background:#f6f3fb;border-radius:12px;padding:12px 14px}.sk ul{list-style:none;margin:6px 0 0;padding:0}.sk li{display:block;border:0;padding:4px 0 4px 24px;position:relative}.sk li::before{position:absolute;left:0;content:"✓";color:#3f6b30;font-weight:700}.sk li.bad::before{content:"✗";color:#b4434f}
+.stick{position:sticky;top:8px;z-index:2;max-width:none}.stick .say{margin:0 0 12px;box-shadow:0 6px 10px -6px #20235c40}.pr{margin-bottom:14px}
+
+#yt{position:fixed;inset:0;margin:auto;width:min(1100px,100vw,calc((100dvh - 110px)*16/9));max-width:none;height:fit-content;max-height:none;padding:0;border:0;background:#fff;border-radius:12px;overflow:hidden}
+#yt .bar a{display:flex;align-items:center;height:44px;padding:0 12px;border-radius:22px;color:#fff;font:600 16px/1 "Open Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}#yt .bar a:hover{background:#ffffff26}
+#yt::backdrop{background:rgba(20,22,60,.72)}
+#yf{aspect-ratio:16/9;background:#000}#yf iframe{display:block;width:100%;height:100%;border:0}
+#yt.tall{width:min(100vw,calc((100dvh - 90px)*9/16))}#yt.tall #yf{aspect-ratio:9/16}
+#ye{margin:0;padding:10px 16px}#home{color:inherit;text-decoration:none}#home:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#hero,#nav{scroll-margin-top:12px}.up{font:inherit;font-size:15px;font-weight:600;min-height:44px;margin-top:10px;padding:8px 18px;border:1.5px solid currentColor;border-radius:99px;background:#fffdf8;color:#2e3192;cursor:pointer}.upp{text-align:center;margin:20px 0 0}
+</style></head><body>
+<header><div class="w"><a id="ja" href="#upravy" hidden><img src="vejar.png" alt=""><span><small>Prihlásená</small><b id="jn"></b></span></a><h1><a id="home" href="#">Teória a metodika tanca</a></h1><p>Lekcie a maturitné témy pre 5. až 8. ročník</p></div>
+<div class="w"><img src="tanecnice.jpg" width="1408" height="675" alt="Päť tanečníc na špičkách v rôznych kostýmoch"></div></header>
+<div class="blue"><div class="w"><div class="find" id="find" hidden><input id="q" type="search" placeholder="Hľadať, napríklad port de bras" aria-label="Hľadať lekciu" autocomplete="off" enterkeyhint="search"><button id="x" type="button" aria-label="Vymazať hľadanie" hidden>×</button></div></div></div>
+<form id="in" class="w" hidden><h2>Vstup pre žiakov</h2><p>Heslo nájdete v EduPage.</p>
+<input id="pw" type="text" aria-label="Heslo" placeholder="Heslo" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label class="ok"><input id="rm" type="checkbox" checked>Zapamätať na tomto zariadení</label>
+<button id="go">Vstúpiť</button><p id="er" class="m" role="alert" hidden></p><p class="own"><a href="#upravy">Prihlásenie na úpravy</a></p></form>
+<main class="w" id="app" hidden>
+<nav id="nav" aria-label="Ročníky"></nav>
+<a class="mat" id="mat" href="#maturita"><span><b>Maturita</b><span>25 vypracovaných tém, otázky a pomôcka</span></span><i><img src="korunka.png" alt=""><img src="noty.png" alt=""><img src="spicky.png" alt=""></i></a>
+<a class="mat" id="tre" href="#trening" hidden><span><b>Otestuj sa pred maturitou</b><span>Náhodná téma a otázky ako na skúške</span></span><i><img src="tutu.png" alt=""><img src="korunka.png" alt=""><img src="vejar.png" alt=""></i></a>
+<a class="mat" id="dej" href="#dejiny"><span><b>Dejiny tanca</b><span>25 otázok z dejín tanca na maturitu</span></span><i><img src="vejar.png" alt=""><img src="tamburina.png" alt=""><img src="tutu.png" alt=""></i></a>
+<a class="mat" id="dtr" href="#dejiny-trening" hidden><span><b>Otestuj sa z dejín tanca</b><span>Roky, balety, choreografi a slohy hravo</span></span><i><img src="vejar.png" alt=""><img src="noty.png" alt=""><img src="spicky.png" alt=""></i></a>
+<a class="mat" id="fra" href="#francuzstina" hidden><span><b>Baletná francúzština</b><span>Učebnice pre 5., 6. a 7. ročník</span></span><i><img src="pismeno-a.webp" alt=""><img src="pismeno-b.webp" alt=""><img src="pismeno-c.webp" alt=""></i></a>
+<a class="mat" id="kvi" href="#videa" hidden><span><b>Pohyby vo videu</b><span>Kartotéka pohybov od A po Z a podľa ročníkov</span></span><i><img src="spicky.png" alt=""><img src="korunka.png" alt=""><img src="noty.png" alt=""></i></a>
+<a class="mat" id="pup" href="#prax" hidden><span><b>Pedagogicko-umelecká prax</b><span>Otázky na absolventskú skúšku v 8. ročníku</span></span><i><img src="spicky.png" alt=""><img src="noty.png" alt=""><img src="tutu.png" alt=""></i></a>
+<div id="last"></div>
+<div id="hero" class="hero"><div><h2 id="yh"></h2><p id="ys"></p><p class="s" id="st" role="status"></p><button class="up" type="button">↑ Späť na výber</button> <a id="en" href="#upravy" hidden>Upraviť názvy a čísla</a></div><img id="yi" alt=""></div>
+<div class="top" id="top"><h2>Výsledky hľadania</h2><p id="qs" role="status"></p></div>
+<div id="list"></div>
+<p class="upp"><button class="up" type="button">↑ Späť na výber</button></p>
+<img id="fin" alt="" hidden>
+</main>
+<div id="cab" class="w" lang="ru" hidden>
+<form id="k-first" hidden><h2>Настройка входа: один раз</h2>
+<p><b>1. Вставьте ключ GitHub.</b> Если ключа ещё нет, <a id="k-tok" target="_blank" rel="noopener">создайте его здесь</a>: «Only select repositories», отметьте teoria-tanca, внизу «Generate token», скопируйте.</p>
+<label for="k-t">Ключ GitHub, начинается с github_pat_</label><input id="k-t" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<p style="margin-top:18px"><b>2. Имейл и пароль для следующих входов.</b></p>
+<label for="k-m1">Ваш имейл</label><input id="k-m1" type="email" autocomplete="username" required>
+<label for="k-c1">Ваш пароль</label><div class="row"><input id="k-c1" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required><button type="button" id="k-c1n">Другой</button></div>
+<p style="margin-top:14px"><button class="p">Сохранить и войти</button></p><p>Потом на любом устройстве хватит имейла и пароля. Скопируйте пароль или запишите его: восстановить его по почте нельзя, можно только настроить вход заново. Можно оставить слова, которые придумал сайт, или вписать свои, не меньше пяти. Большие буквы, словацкие значки над буквами и пробелы не важны.</p></form>
+<form id="k-login" hidden><h2>Вход для правок</h2><label for="k-m2">Имейл</label><input id="k-m2" type="email" autocomplete="username" required><label for="k-c2">Пароль</label><input id="k-c2" type="password" autocomplete="current-password" required>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px"><input id="k-rem" type="checkbox" style="width:22px;height:22px;min-height:0;flex:none">Это мой компьютер, запомнить меня</label>
+<p class="row" style="margin-top:14px"><button class="p">Войти</button><button type="button" id="k-forget">Забыла пароль</button></p></form>
+<form id="k-ask" hidden><h2>Пароль учеников</h2><p>Введите пароль, с которым ученики сейчас входят на сайт. Он нужен, чтобы открыть лекции.</p><label for="k-p1">Текущий пароль учеников</label><input id="k-p1" type="text" autocomplete="off" autocapitalize="none" required><p style="margin-top:14px"><button class="p">Открыть</button></p></form>
+<p id="k-msg" class="m" role="status" hidden></p>
+<div id="k-app" hidden>
+<section class="kt"><p>Текст меняется в самой лекции: откройте её и нажмите «Opraviť text».</p><button type="button" class="p" id="k-teach">К лекциям</button></section>
+<section><h2 id="k-yh"></h2><p>Здесь меняются номера и названия. Когда закончите, нажмите «Опубликовать».</p><div id="k-list"></div><p id="k-addp" style="margin:14px 0 0"><button type="button" id="k-add">Добавить лекцию</button></p></section>
+<section id="k-wk" hidden><h2>Кнопка «Заменить Word»: настройка один раз</h2>
+<p><b>1.</b> <button type="button" id="k-wc">Скопировать ключ</button> <span id="k-wcs" role="status"></span></p><input id="k-wv" type="text" readonly hidden aria-label="Ключ">
+<div id="k-wk2" hidden><p><b>2.</b> <a href="https://github.com/abdullovastkdn/teoria-tanca/settings/secrets/actions/new" target="_blank" rel="noopener">Откройте эту страницу GitHub</a>. В поле «Name» напишите PDF_KEY, в поле «Secret» вставьте ключ и нажмите «Add secret».</p>
+<p><b>3.</b> Вернитесь сюда: <button type="button" class="p" id="k-wd">Готово, вставила</button></p></div></section>
+<section><h2>Пароль учеников</h2><p>Сейчас: <b id="k-now"></b> <button type="button" id="k-eye">Показать</button></p><div class="row"><input id="k-np" type="text" autocomplete="off" autocapitalize="none" aria-label="Новый пароль" placeholder="Новый пароль"><button type="button" id="k-gen">Придумать</button></div><p id="k-nph" style="margin:8px 0 0;color:var(--soft)">Не короче 16 букв. После смены старый пароль перестанет открывать сайт.</p></section>
+<section><h2>Выход</h2><p>После выхода этот компьютер вас забудет, и для правок нужно будет снова войти.</p><button type="button" id="k-end">Выйти</button></section>
+</div>
+<p id="k-back" style="margin:14px 4px 0"><a href="./">Späť na stránku pre žiakov</a></p>
+</div>
+<div id="k-bar" lang="ru" hidden><div class="kw"><span id="k-bs"></span><button type="button" id="k-undo">Отменить</button><button type="button" id="k-pub" class="p">Опубликовать</button></div></div>
+<footer><div class="w"><i><img src="vejar.png" alt=""></i><p>Lekcie sú určené len žiakom na štúdium. Heslo ani súbory neposielajte ďalej.</p><p class="own"><a href="#upravy">Úpravy</a></p></div></footer>
+<dialog id="v" aria-labelledby="vt"><div class="bar"><b id="vt"></b><button id="zo" class="g" type="button" aria-label="Zmenšiť">−</button><button id="zi" class="g" type="button" aria-label="Zväčšiť">+</button><button id="op" type="button" hidden>Opraviť text</button><button id="ow" type="button" hidden>Word</button><button id="dn" type="button">Stiahnuť</button><button id="fs" type="button">Celá obrazovka</button><button id="cl" type="button">Zavrieť</button></div><div id="pg" tabindex="0"></div></dialog>
+<dialog id="oe" aria-labelledby="on"><div class="bar"><b id="on"></b><button id="og" type="button" hidden></button><button id="ox" type="button">Zrušiť</button><button id="oz" type="button" class="w1">Uložiť</button></div><div id="oq" role="alertdialog" aria-label="Zahodiť zmeny" hidden><p>Zmeny nie sú uložené. Chcete ich zahodiť?</p><button type="button" id="oq1">Pokračovať v úprave</button><button type="button" id="oq2">Zahodiť zmeny</button></div><div id="oa" role="alertdialog" aria-label="Kontrola textu" hidden><p></p><button type="button" id="oa1">Pozrieť</button><button type="button" id="oa2">Uložiť aj tak</button></div><div id="oc"></div><div id="om" role="dialog" aria-label="Návrh opravy" hidden></div></dialog>
+<div id="os" role="status" hidden><span id="ot"></span><button type="button" id="ob" hidden>Skúsiť znova</button></div>
+<dialog id="kk" aria-labelledby="kt"><h3 id="kt">Máte cvičenia hotové?</h3><p>Najprv ich vyriešte bez pomoci. Kľúč slúži na kontrolu.</p><div class="a"><button id="kj" class="p" type="button">Áno, ukázať kľúč</button><button type="button">Ešte nie</button></div></dialog>
+<dialog id="yt" aria-labelledby="yn"><div class="bar"><b id="yn">Video</b><a id="yl" target="_blank" rel="noopener noreferrer">Na YouTube</a><button id="yc" type="button">Zavrieť</button></div><p id="ye" role="alert" hidden>Toto video sa tu nedá prehrať. Otvorte ho tlačidlom „Na YouTube“.</p><div id="yf"></div></dialog>
+<script>
+const site={};
+{
+const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const mem={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+let L,M,V,key,lock,vy='';
+const G={5:[[1,'Tanec a jeho druhy'],[9,'Teória tanca a jej osobnosti'],[20,'Typy tanca a terminológia']],
+6:[[1,'Základy klasického tanca'],[8,'Práca paží a port de bras'],[12,'Cvičenia pri žrdi']],
+7:[[1,'Cvičenia na voľnosti a pózy'],[7,'Väzobné a pomocné prvky'],[11,'Prvky s obratom'],[15,'Rotácia'],[21,'Skoky']],
+8:[[1,'Allegro a kombinované skoky'],[6,'Batteries'],[10,'Stavba allegra'],[11,'Tanec na špičkách'],[20,'Maturita']]};
+G.h=[[1,'Pravek, starovek a stredovek'],[7,'Renesancia, barok a rokoko'],[13,'Klasicizmus a romantizmus'],[18,'Cárske Rusko a Ballets Russes'],[20,'Balet a moderný tanec v Európe a v Amerike']];
+G.p=[[[],'Tanečný odbor ZUŠ'],[[8,9,10,11,12,13],'Cvičenia pri žrdi'],[[14,16,17,18],'Cvičenia na voľnosti a skoky']];
+const inG=(y,i,n)=>{const g=G[y],a=g[i][0];return Array.isArray(a)?i?a.includes(n):!g.some(x=>x[0].includes(n)):n>=a&&n<(g[i+1]?.[0]??1e9)}; // a section is the first number, or a list of numbers; the first list takes the rest
+const STEPS=['Pojem: preklad z francúzštiny a jedna presná definícia','Miesto: časť hodiny, skupina, ročník','Rozdelenie: najprv vymenujte skupiny, potom ich opisujte','Priebeh: jeden prvok od prípravy po záver','Pravidlá a chyby: čo je dôležité a prečo','Súvislosť: autor, balet alebo variácia'];
+
+const Y={5:['noty','Teória a dejiny tanca'],6:['tutu','Základy techniky, cvičenia pri žrdi'],7:['korunka','Cvičenia na voľnosti, obraty, skoky'],8:['spicky','Skoky, batteries, tanec na špičkách'],m:['','25 tém, otázky k nim a lekcie na opakovanie'],h:['','25 otázok z dejín tanca na maturitu'],p:['','Otázky na absolventskú skúšku v 8. ročníku'],v:['','Zabudli ste, ako pohyb vyzerá? Nájdite ho podľa abecedy alebo ročníka.'],f:['','Slová z hodín klasického tanca, výslovnosť, zápis, cvičenia a veľký slovník.'],d:['','Spájajte dvojice, zoraďujte roky, triedte slohy a odpovedajte na otázky.'],t:['','Vytiahnite si tému a odpovedajte na otázky ako na maturite.']};
+const C={5:'#d9e6d3',6:'#d6e2f3',7:'#f6d3cd',8:'#f9dfe3',m:'#e4dcf3',h:'#e4dcf3',p:'#d9e6d3',v:'#f9dfe3',t:'#d6e2f3',d:'#f6d3cd',f:'#f6d3cd'};
+const YS=['5','6','7','8'],dir=y=>y==='m'?'Maturita':y==='h'?'Dejiny tanca':y==='p'?'Pedagogicko-umelecká prax':y==='f'?'Baletná francúzština':y+'. ročník';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cnt=n=>n+(n===1?' lekcia':n>1&&n<5?' lekcie':' lekcií');
+
+// Everything in the folder d is encrypted with AES-GCM: first 12 bytes are the nonce. The key itself lies in lock.json, encrypted with the password.
+const get=async f=>{const r=await fetch(f,{cache:f.endsWith('lock.json')?'no-store':'default'});if(!r.ok)throw Error('net');return r};
+const open=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)));
+const file=async id=>open(key,new Uint8Array(await(await get('d/'+id+'.bin')).arrayBuffer()));
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function unlock(pw){
+ // capital letters, accents, spaces and hyphens in the password do not matter
+ const p=fold(pw).replace(/[^a-z0-9]/g,''),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(lock.salt),iterations:lock.n},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return open(k,un(lock.key))}
+async function enter(raw){key=await imp(raw);const d=JSON.parse(new TextDecoder().decode(await file(lock.data)));L=d.L;M=d.M;L.h=L.h||[];L.f=L.f||[];L.p=L.p||[];$('fra').hidden=!L.f.length;$('pup').hidden=!L.p.length;V=d.V;T=d.T;H=d.H;$('kvi').hidden=!V;$('tre').hidden=!T;$('dtr').hidden=!H;
+ $('in').hidden=true;$('app').hidden=$('find').hidden=false;route()}
+const fail=t=>{$('er').textContent=t;$('er').hidden=false};
+$('in').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('go').textContent='Otváram…';$('er').hidden=true;
+ try{if(!lock)lock=await(await get('d/lock.json')).json();const raw=await unlock($('pw').value);await enter(raw);if($('rm').checked)mem.set('kluc',(lock.id||lock.data)+'|'+btoa(String.fromCharCode(...raw)));$('pw').value='';scrollTo(0,0)}
+ catch(x){fail(x&&x.name==='OperationError'?'Heslo nie je správne. Aktuálne heslo nájdete v EduPage.':'Stránku sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.')}
+ $('go').disabled=false;$('go').textContent='Vstúpiť'});
+
+let done=new Set();try{const v=JSON.parse(mem.get('viem')||'[]');if(Array.isArray(v))done=new Set(v)}catch{}
+let year='5';const busy={},msg={};
+// a lecture is year/number; its extra sheets (l.x: o questions with answers, t one-page summary) are year/number/o and year/number/t
+const X={o:'Otázky',t:'Ťahák',k:'Kľúč k cvičeniam'},find=id=>{const[y,n,x]=id.split('/'),l=L[y].find(l=>l.n===n);return x?l&&l.x&&l.x[x]&&{n:l.n,t:x==='k'?l.t.split(' – ')[0]+' – '+X.k:X[x]+' – '+l.t,f:l.x[x]}:l},own=id=>id.split('/').slice(0,2).join('/');
+const xs=(id,l)=>Object.keys(X).filter(k=>l.x&&l.x[k]).map(k=>`<button type="button" data-r="${id}/${k}" aria-label="${X[k]}: ${esc(l.t)}">${X[k]}</button>`).join('');
+const ok=(id,t)=>`<label class="ok"><input type="checkbox" data-id="${id}" aria-label="Viem: ${esc(t)}"${done.has(id)?' checked':''}>Viem</label>`;
+const acts=(id,x='')=>`<div class="a"><button class="p" type="button" data-r="${id}">Čítať</button><button type="button" data-k="${id}"${busy[id]?' disabled':''}>${busy[id]?'Pripravujem…':'Stiahnuť PDF'}</button>${x}</div>${msg[id]?`<p class="m" role="alert">${esc(msg[id])}</p>`:''}`;
+const row=(y,l,all)=>`<li><span class="n">${l.n}</span><div class="t">${esc(l.t)}${l.q?`<small>${esc(l.q)}</small>`:''}${all?`<small>${dir(y)}</small>`:''}</div>${ok(y+'/'+l.n,l.t)}${acts(y+'/'+l.n,xs(y+'/'+l.n,l))}</li>`;
+const count=()=>{const a=L[year].filter(l=>l.n!=='0').map(l=>year+'/'+l.n),k=a.filter(i=>done.has(i)).length;$('st').textContent=(year==='f'?a.length+(a.length<5?' učebnice':' učebníc'):year==='m'?'25 tém':year==='h'||year==='p'?a.length+' tém':cnt(a.length))+(k?`, viem ${k} z ${a.length}`:'')};
+function tick(n){const m=M[n-1],id='m/'+n;
+ return `<article class="tick"><span class="n">${n}</span><div class="t">${esc(m.t)}</div>${acts(id,ok(id,m.t))}<details data-n="${n}"><summary>Otázky a lekcie</summary><h4>Otázky</h4><ul>${m.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><h4>Čo si prečítať</h4><div class="ls">${m.l.map(k=>{const l=find(k);return l?`<button type="button" data-r="${k}">${k[0]}. ročník, ${esc(l.n+'. '+l.t)}</button>`:''}).join('')}</div></details></article>`}
+// video cards: V.v = the cards, V.s = encrypted sheets with 7 x 5 pictures, loaded when the cards are first shown
+const REST=['Exercices à la barre','Adagio','Allegro na hodine','Malé skoky','Hodina na špičkách','Výber a príprava topánky'];
+const cv=n=>n+(n===1?' video':n>1&&n<5?' videá':' videí'),ts=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let sheets;const pics=()=>{if(sheets||!V)return;sheets=V.s;V.s.forEach(async(f,i)=>{try{document.documentElement.style.setProperty('--s'+i,`url(${URL.createObjectURL(new Blob([await file(f)],{type:'image/jpeg'}))})`)}catch{}})};
+const clip=v=>{const u=`https://www.youtube.com/watch?v=${esc(v.i)}${v.a?`&amp;t=${+v.a}s`:''}`,g=v.g-1,w=esc(v.m+', '+v.d);return `<article class="vk">${v.g?`<a href="${u}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><i style="background-image:var(--s${g/35|0});background-position:${g%7/6*100}% ${(g%35/7|0)/4*100}%"></i></a>`:''}<div><h4>${esc(v.m)}</h4><p>${esc(v.d)}</p><small>${esc(v.c)}${v.a!=null?`<br>od ${ts(v.a)}${v.e!=null?' do '+ts(v.e):''}`:''}<br>${v.l[0]}. ročník</small></div><div class="a"><a class="p" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="Prehrať video: ${w}">Prehrať</a>${find(v.l)?`<button type="button" data-r="${v.l}" aria-label="Čítať lekciu ${esc(v.l.slice(2)+': '+v.m)}">Lekcia ${esc(v.l.slice(2))}</button>`:''}</div></article>`};
+const vkey=v=>REST.includes(v.m)?'~'+REST.indexOf(v.m):fold(v.m);
+const ini=k=>/^[a-z]$/.test(k)?`<img src="pismeno-${k}.webp" alt="${k.toUpperCase()}">`:k.toUpperCase(); // drawn initials
+function videos(){pics();const o=V.v.filter(v=>!vy||v.l[0]===vy).sort((a,b)=>vkey(a)<vkey(b)?-1:vkey(a)>vkey(b)?1:0),by=new Map();
+ for(const v of o){const k=vkey(v)[0];by.has(k)||by.set(k,[]);by.get(k).push(v)}
+ $('st').textContent=cv(o.length);
+ return `<div class="vy">${['',...YS.slice(1)].map(k=>`<a href="#videa${k&&'-'+k}"${k===vy?' aria-current="page"':''}>${k?k+'. ročník':'Všetky'}</a>`).join('')}</div><div class="az">${[...by.keys()].filter(k=>k!=='~').map(k=>`<button type="button" data-j="${k}" aria-label="Písmeno ${k.toUpperCase()}">${ini(k)}</button>`).join('')}</div>`+
+ [...by].map(([k,a])=>(k==='~'?'<h3 data-l="~">Ukážky z hodín a príprava</h3>':`<h3 class="pis" data-l="${k}">${ini(k)}<small>${cv(a.length)}</small></h3>`)+`<div class="vks">${a.map(clip).join('')}</div>`).join('')}
+const FIN={5:'poza5',6:'poza6',7:'poza7',8:'poza8',m:'pozam',h:'bajadera',p:'poza8',v:'labut',t:'opona',d:'javisko',f:'spolu'}; // a second pose under every list
+const MI=['skrinka','vak','kostym','spicka','klavir','javisko']; // small pictures beside the group headings
+const FINF=()=>FIN[year]+(year==='f'?'.webp':'.png');
+// the French textbooks, L.f: number = year, title = "ročník – name"; covers ucebnica-N.webp
+const PG={2:36,3:36,4:36,5:38,6:39,7:41,8:26},books=()=>`<div class="bks">${L.f.map(l=>`<article class="bk">${PG[l.n]?`<img src="ucebnica-${l.n}.webp" alt="" width="420" height="594">`:''}<div><h3>${l.n}. ročník</h3><p>${esc(l.t.replace(/^ročník – /,''))}</p>${PG[l.n]?`<small>${PG[l.n]} strán</small>`:''}${acts('f/'+l.n,xs('f/'+l.n,l))}</div></article>`).join('')}</div>`;
+function draw(){if(!L)return;
+ const q=fold($('q').value.trim()),w=q.split(/\s+/),hit=s=>w.every(k=>fold(s).includes(k)),was=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.n));$('x').hidden=!q;$('fin').hidden=!!q;if(!q&&!$('fin').src.endsWith(FINF()))$('fin').src=FINF();
+ $('nav').innerHTML=YS.map(y=>`<a href="#rocnik-${y}"${!q&&y===year?' aria-current="page"':''}><img src="${Y[y][0]}.png" alt=""><b>${y}. ročník</b><span>${Y[y][1]}</span></a>`).join('');
+ $('mat').toggleAttribute('aria-current',!q&&year==='m');$('dej').toggleAttribute('aria-current',!q&&year==='h');$('fra').toggleAttribute('aria-current',!q&&year==='f');$('kvi').toggleAttribute('aria-current',!q&&year==='v');$('tre').toggleAttribute('aria-current',!q&&year==='t');$('pup').toggleAttribute('aria-current',!q&&year==='p');$('dtr').toggleAttribute('aria-current',!q&&year==='d');$('hero').hidden=!!q||year==='t'&&!!tr||year==='d'&&!!hr;$('app').classList.toggle('run',!q&&(year==='t'&&!!tr||year==='d'&&!!hr));$('top').hidden=!q;
+ const li=mem.get('naposledy'),l=/^[5-8mh]\/[\d.]+$/.test(li)&&find(li);
+ $('last').innerHTML=!q&&l?`<div class="last"><span><small>Naposledy otvorené, ${dir(li[0])}</small><b>${esc((l.n==='0'?'':l.n+'. ')+l.t)}</b></span><div class="a"><button class="p" type="button" data-r="${li}">Pokračovať</button></div></div>`:'';
+ if(q){
+  const r=[...YS,'h','p','f'].flatMap(y=>L[y].filter(l=>hit(l.n+' '+l.t+' '+(l.q||'')+' '+dir(y))).map(l=>row(y,l,1))),k=M.map((m,i)=>i+1).filter(n=>hit(n+' '+M[n-1].t+' maturita')),vs=V?V.v.filter(v=>hit(v.m+' '+v.d+' video')).sort((a,b)=>vkey(a)<vkey(b)?-1:1):[];if(vs.length)pics();
+  $('qs').textContent=cnt(r.length)+(k.length?', maturitné témy: '+k.length:'')+(vs.length?', videá: '+vs.length:'');
+  $('list').innerHTML=(r.length?`<ol>${r.join('')}</ol>`:'')+(k.length?`<h3>Maturitné témy</h3><div class="tix">${k.map(tick).join('')}</div>`:'')+(vs.length?`<h3>Pohyby vo videu</h3><div class="vks">${vs.slice(0,40).map(clip).join('')}</div>`:'')||'<div class="none"><img src="tamburina.png" alt=""><p>Takú lekciu sme nenašli. Skúste kratšie slovo.</p></div>'}
+ else{
+  $('yh').textContent=year==='v'?'Pohyby vo videu':year==='t'?'Otestuj sa pred maturitou':year==='d'?'Otestuj sa z dejín tanca':dir(year);$('ys').textContent=Y[year][1];$('hero').style.background=C[year];if($('yi').dataset.y!==year){$('yi').src=year==='f'?'giselka.png':year==='h'?'vejar.png':year==='v'?'spicky.png':year==='t'?'rocnikm.png':year==='d'?'bajadera.png':year==='p'?'rocnik8.png':`rocnik${year}.png`;$('yi').dataset.y=year}if(!'vtd'.includes(year))count();
+  $('list').innerHTML=year==='v'?videos():year==='f'?books():year==='t'?train():year==='d'?hist():year==='m'?`<div class="aid"><section><h3>${esc(find('m/0').t)}</h3><p>Všetky témy, otázky a lekcie na opakovanie v jednom súbore.</p>${acts('m/0')}</section><section><h3>Ako postaviť odpoveď</h3><ol>${STEPS.map(s=>`<li>${s}</li>`).join('')}</ol></section></div><h3>Maturitné témy</h3><div class="tix">${M.map((m,i)=>tick(i+1)).join('')}</div>`:
+   G[year].map(([a,t],i)=>{return `<h3 class="mi"><img src="${MI[i%6]}.png" alt="">${t}</h3><ol>${L[year].filter(l=>inG(year,i,parseInt(l.n))).map(l=>row(year,l)).join('')}</ol>`}).join('')}
+ for(const d of document.querySelectorAll('details'))d.open=was.has(d.dataset.n);
+ if(site.edit)site.edit()}
+async function save(id){const l=find(id);if(!l||busy[id])return;const at=own(id);busy[id]=1;msg[at]='';draw();
+ try{const u=URL.createObjectURL(new Blob([await file(l.f)],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=(at[0]==='f'?'Baletná francúzština – ':'')+(l.n==='0'?'':l.n+'. ')+l.t+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+ catch{msg[at]='PDF sa nepodarilo stiahnuť. Skontrolujte pripojenie alebo obnovte stránku.'}
+ busy[id]=0;draw()}
+// exam training: T = {topic number: [{q question, a answer, v video}]}; tr = the drawn topic; results stay on this device
+let T,tr=null;const tlog=(()=>{try{const o=JSON.parse(mem.get('trening')||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return{}}})();
+const tn=()=>Object.keys(T).sort((a,b)=>a-b),qs=n=>n+(n===1?' otázka':n>1&&n<5?' otázky':' otázok');
+const rich=s=>{let o='',ul=0;for(const l of s.split('\n')){if(!l.trim())continue;const p=/^- /.test(l),h=esc(p?l.slice(2):l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');if(p!==!!ul){o+=p?'<ul>':'</ul>';ul=p}o+=p?`<li>${h}</li>`:`<p>${h}</p>`}return o+(ul?'</ul>':'')};
+// a topic comes back only after all the others were drawn
+function pull(){let bag=[];try{bag=JSON.parse(mem.get('klobuk')||'[]').filter(n=>T[n])}catch{}
+ if(!bag.length)bag=tn().filter(n=>!tr||n!==tr.n);
+ const i=crypto.getRandomValues(new Uint32Array(1))[0]%bag.length,n=bag.splice(i,1)[0];mem.set('klobuk',bag.length?JSON.stringify(bag):'');start(n)}
+const start=(n,only)=>{tr={n,o:only||T[n].map((_,i)=>i),i:-1,open:false,r:{}}};
+const GR=[['2','Viem'],['1','Čiastočne'],['0','Neviem']];
+function train(){const hd=()=>`<p class="tk">Maturitná téma ${tr.n}</p>`;
+ if(!tr){const d=tn().filter(n=>tlog[n]),w=d.filter(n=>tlog[n][0]<tlog[n][1]);
+  $('st').textContent=d.length?`Vyskúšané témy: ${d.length} z ${tn().length}`:qs(tn().reduce((s,n)=>s+T[n].length,0))+' k '+tn().length+' témam';
+  return `<section class="tr mid"><img src="korunka.png" alt=""><h3 tabindex="-1">Ako na maturite</h3><p>Vytiahnete si náhodnú tému a stránka vám bude klásť otázky jednu po druhej. Odpovedzte nahlas, potom si odpoveď porovnajte.</p><div class="a"><button class="p big" type="button" data-z="pull">Vytiahnuť otázku</button></div></section>`+
+   (d.length?`<h3>Vaše výsledky</h3><ol>${d.map(n=>`<li><span class="n">${n}</span><div class="t">${esc(M[n-1].t)}<small>${tlog[n][0]} z ${tlog[n][1]} otázok viem</small></div><div class="a"><button type="button" data-z="go" data-n="${n}" aria-label="Skúsiť znova: ${esc(M[n-1].t)}">Skúsiť znova</button></div></li>`).join('')}</ol>`:'')}
+ const m=M[tr.n-1],k=tr.o.length;$('st').textContent=`Téma ${tr.n}`;
+ if(tr.i<0)return `<section class="tr mid">${hd()}<h3 tabindex="-1">${esc(m.t)}</h3><p>${qs(k)}. Premyslite si odpoveď v pokoji, ako pri príprave na maturite.</p><div class="a"><button class="p big" type="button" data-z="next">Začať</button><button type="button" data-z="pull">Vytiahnuť inú</button></div><p class="end"><button type="button" data-z="end">Späť</button></p></section>`;
+ if(tr.i<k){const x=T[tr.n][tr.o[tr.i]];
+  return `<section class="tr"><p class="tk">${tr.n}. ${esc(m.t)}</p><div class="bar2" role="progressbar" aria-label="Otázky" aria-valuemin="0" aria-valuemax="${k}" aria-valuenow="${tr.i}"><i style="width:${tr.i/k*100}%"></i></div><p class="no">Otázka ${tr.i+1} z ${k}</p><h3 tabindex="-1">${esc(x.q)}</h3>`+
+   (tr.open?`<div class="ans" tabindex="-1">${rich(x.a)}</div>${x.v?`<div class="a"><a href="${esc(x.v)}" target="_blank" rel="noopener noreferrer">Pozrieť video</a></div>`:''}<p class="hw" id="hw">Ako ste odpovedali?</p><div class="a gr" role="group" aria-labelledby="hw">${GR.map(([v,t])=>`<button type="button" data-z="mark" data-v="${v}">${t}</button>`).join('')}</div>`
+    :`<p>Odpovedzte najprv nahlas, celými vetami.</p><div class="a"><button class="p big" type="button" data-z="show">Ukázať odpoveď</button></div>`)+`<p class="end"><button type="button" data-z="end">Ukončiť</button></p></section>`}
+ const c=v=>tr.o.filter(i=>tr.r[i]===v),g=c('2').length,bad=tr.o.filter(i=>tr.r[i]!=='2');
+ return `<section class="tr mid">${hd()}<h3 tabindex="-1">${esc(m.t)}</h3><p class="sc">${g} z ${k}</p><p>${bad.length?`Čiastočne: ${c('1').length}, neviem: ${c('0').length}. Tieto otázky si ešte zopakujte.`:'Výborne, na všetky otázky viete odpovedať.'}</p>${bad.length?`<ul class="rep">${bad.map(i=>`<li>${esc(T[tr.n][i].q)}</li>`).join('')}</ul>`:''}<div class="a">${bad.length?'<button class="p" type="button" data-z="again">Zopakovať tieto otázky</button>':''}<button${bad.length?'':' class="p"'} type="button" data-z="pull">Vytiahnuť ďalšiu</button><button type="button" data-r="m/${tr.n}">Čítať tému</button><button type="button" data-z="end">Koniec</button></div></section>`}
+function step(b){const z=b.dataset.z;let f='.tr h3';
+ if(z==='pull')pull();else if(z==='go')start(b.dataset.n);else if(z==='end')tr=null;
+ else if(!tr)return;
+ else if(z==='next')tr.i=0;else if(z==='show'){tr.open=true;f='.tr .ans'}
+ else if(z==='again')start(tr.n,tr.o.filter(i=>tr.r[i]!=='2'));
+ else if(z==='mark'){tr.r[tr.o[tr.i]]=b.dataset.v;tr.i++;tr.open=false;
+  // the result of a topic: how many of all its questions the pupil knows; a repeat of some questions adds to the earlier result
+  if(tr.i===tr.o.length){const all=T[tr.n].length,g=tr.o.filter(i=>tr.r[i]==='2').length,old=tlog[tr.n];tlog[tr.n]=[tr.o.length<all&&old?Math.min(all,old[0]+g):g,all];mem.set('trening',JSON.stringify(tlog))}}
+ draw();const h=document.querySelector(f);if(h){h.focus({preventScroll:true});const y=document.querySelector('.tr').getBoundingClientRect().top;if(z!=='show'&&(y<0||y>innerHeight/2))scrollBy({top:y-16})}}
+
+// dance history training: H = {bilety, pary, os, triedenie, otazky} made by the tickets' thread; hr = the running round; mistakes stay on this device
+let H,hr=null,hb='',hlast={};
+const HK={rok:['Rok a udalosť','Kedy bola premiéra alebo udalosť?'],choreograf:['Balet a choreograf','Kto balet vytvoril?'],skladatel:['Balet a skladateľ','Kto zložil hudbu?'],osobnost:['Osobnosti','Kto sa čím preslávil?'],pojem:['Pojmy','Čo slovo znamená?'],os:['Časová os','Zoraďte udalosti od najstaršej.'],triedenie:['Slohy a obdobia','Čo kam patrí?'],otazky:['Kvíz','Vyberte správnu odpoveď.']};
+const hbad=(()=>{try{const a=JSON.parse(mem.get('dejiny-chyby')||'[]');return new Set(Array.isArray(a)?a:[])}catch{return new Set}})();
+const hkeep=()=>mem.set('dejiny-chyby',hbad.size?JSON.stringify([...hbad]):'');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PT=['rok','choreograf','skladatel','osobnost','pojem'];
+const pool=k=>(PT.includes(k)?H.pary.filter(x=>x.typ===k):H[k]).filter(x=>!hb||String(x.b)===hb);
+// one round of pairs: no two cards alike, and no name that would fit two cards
+const keys=p=>fold(p).split(/,|;| a | – /).map(s=>s.trim()).filter(Boolean);
+function five(first,rest,max=5){const o=[],l=new Set,p=new Set;for(const x of[...first,...rest]){if(o.length===max)break;const a=fold(x.l),b=x.typ==='choreograf'||x.typ==='skladatel'?keys(x.p):[fold(String(x.p))];if(l.has(a)||b.some(k=>p.has(k)))continue;l.add(a);b.forEach(k=>p.add(k));o.push(x)}return o}
+const num=s=>+(String(s).match(/\d{3,4}/)||[0])[0];
+function pairs(x){const r=x[0].typ==='rok'?[...x].sort((a,b)=>num(a.p)-num(b.p)):mix(x);return{k:x[0].typ,x,l:mix(x),r,sel:null,ok:[],bad:new Set,no:null}}
+const mk={os:x=>({k:'os',x,l:mix(x.polozky.map((_,i)=>i)),o:[],done:false}),triedenie:x=>({k:'triedenie',x,l:mix(x.polozky.map((_,i)=>i)),i:0,a:{}}),otazky:x=>({k:'otazky',x,l:mix(x.m.map((_,i)=>i)),a:null})};
+function tasks(k,n){const a=mix(pool(k));if(!PT.includes(k))return a.slice(0,n).map(mk[k]);
+ const o=[];let rest=a;while(o.length<n){const f=five(rest,[],k==='osobnost'||k==='pojem'?4:5);if(f.length<3)break;o.push(pairs(f));rest=rest.filter(x=>!f.includes(x))}return o}
+const can=k=>PT.includes(k)?five(pool(k),[]).length>=3:pool(k).length>0;
+function hgo(k){let s;
+ if(k==='mix')s=mix([...mix(PT.filter(can)).slice(0,3).flatMap(t=>tasks(t,1)),...tasks('os',1),...tasks('triedenie',1),...tasks('otazky',5)]);
+ else if(k==='bad'){const w=x=>hbad.has(x.id);s=[];for(const t of PT){let a=mix(H.pary.filter(x=>x.typ===t&&w(x)));while(a.length){const f=five(a,mix(H.pary.filter(x=>x.typ===t&&!w(x))),t==='osobnost'||t==='pojem'?4:5);if(f.length<2)break;s.push(pairs(f));a=a.filter(x=>!f.includes(x))}}
+  for(const t of['os','triedenie','otazky'])s.push(...mix(H[t].filter(w)).map(mk[t]));s=s.slice(0,12)}
+ else s=tasks(k,k==='otazky'?10:k==='os'||k==='triedenie'?2:3);
+ if(s.length)hr={k,s,i:0,g:0,n:0,miss:[]}}
+const score=(id,ok,t)=>{hr.n++;if(ok){hr.g++;hbad.delete(id)}else{hbad.add(id);hr.miss.push(t)}};
+const hname=n=>{const b=H.bilety.find(b=>b.n===n);return b?b.n+'. '+b.nazov:''};
+function hist(){
+ if(!hr){const w=hbad.size;$('st').textContent=w?`Na zopakovanie: ${w}`:'';
+  const ks=Object.keys(HK).filter(can);
+  return `<section class="tr hm"><label for="hb">Z čoho sa chcete skúšať?</label><select id="hb"><option value="">Zo všetkých otázok</option>${H.bilety.map(b=>`<option value="${b.n}"${hb===String(b.n)?' selected':''}>${b.n}. ${esc(b.nazov)}</option>`).join('')}</select>
+  <div class="a"><button class="p big" type="button" data-h="go" data-k="mix">Zmiešaný test</button>${w?`<button class="big" type="button" data-h="go" data-k="bad">Zopakovať chyby (${w})</button>`:''}${hb&&find('h/'+hb)?`<button class="big" type="button" data-r="h/${hb}">Čítať otázku</button>`:''}</div></section>
+  <div class="hk">${ks.map(k=>`<button type="button" data-h="go" data-k="${k}"><b>${HK[k][0]}</b><span>${HK[k][1]}</span>${hlast[k]?`<small>Naposledy ${hlast[k][0]} z ${hlast[k][1]}</small>`:''}</button>`).join('')}</div>`}
+ const end='<p class="end"><button type="button" data-h="end">Ukončiť</button></p>',k=hr.s.length;
+ if(hr.i===k)return `<section class="tr mid"><p class="tk">${hr.k==='mix'?'Zmiešaný test':hr.k==='bad'?'Opakovanie chýb':HK[hr.k][0]}</p><h3 tabindex="-1">${hr.g===hr.n?'Výborne, všetko správne!':'Hotovo'}</h3><p class="sc">${hr.g} z ${hr.n}</p>${hr.miss.length?`<p>Toto si ešte zopakujte:</p><ul class="rep">${hr.miss.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}<div class="a">${hbad.size?'<button class="p" type="button" data-h="go" data-k="bad">Zopakovať chyby</button>':''}${hr.k==='bad'?'':`<button${hbad.size?'':' class="p"'} type="button" data-h="go" data-k="${hr.k}">Ešte raz</button>`}<button type="button" data-h="end">Koniec</button></div></section>`;
+ const t=hr.s[hr.i],x=t.x,hd=(h,p)=>`<div class="bar2" role="progressbar" aria-label="Úlohy" aria-valuemin="0" aria-valuemax="${k}" aria-valuenow="${hr.i}"><i style="width:${hr.i/k*100}%"></i></div><p class="no">Úloha ${hr.i+1} z ${k}</p><h3 tabindex="-1">${h}</h3>${p?`<p>${p}</p>`:''}`;
+ const next=`<div class="a"><button class="p big" type="button" data-h="next">${hr.i+1===k?'Zobraziť výsledok':'Ďalej'}</button></div>`,say=(c,s)=>`<div class="say ${c}" role="status">${s}</div>`;
+ if(PT.includes(t.k)){const all=t.ok.length===x.length,card=(s,v,c)=>{const j=t.ok.indexOf(v.id),no=t.no&&t.no[s]===v.id,on=t.sel&&t.sel[0]===s&&t.sel[1]===v.id;return `<button type="button" data-h="pick" data-s="${s}" data-i="${esc(v.id)}" class="${j>=0?'yes':no?'bad':on?'on':''}" aria-pressed="${!!on}"${j>=0?' disabled':''}>${j>=0?`<i>${j+1}</i>`:''}${esc(String(c))}</button>`};
+  const last=t.ok.length&&x.find(v=>v.id===t.ok[t.ok.length-1]);
+  return `<section class="tr">${hd(HK[t.k][0],'Ťuknite na kartu vľavo a potom na tú, ktorá k nej patrí.')}<div class="stick">${t.no?say('miss','Tieto dve karty k sebe nepatria. Skúste to ešte raz.'):last?say('good',esc(last.v||`${last.l}: ${last.p}`)):say('',`Spojte ${x.length} ${x.length<5?'dvojice':'dvojíc'}.`)}</div><div class="pr"><div>${t.l.map(v=>card('l',v,v.l)).join('')}</div><div>${t.r.map(v=>card('r',v,v.p)).join('')}</div></div>${all?next:''}${end}</section>`}
+ if(t.k==='os'){if(!t.done)return `<section class="tr">${hd(esc(x.nazov),'Ťukajte v poradí od najstaršej udalosti po najnovšiu. Ďalším ťuknutím výber zrušíte.')}<div class="hl">${t.l.map(i=>{const j=t.o.indexOf(i);return `<button type="button" data-h="ord" data-i="${i}" class="${j>=0?'on':''}"><i>${j>=0?j+1:''}</i>${esc(x.polozky[i].t)}</button>`}).join('')}</div><div class="a"><button class="p big" type="button" data-h="chk"${t.o.length<x.polozky.length?' disabled':''}>Skontrolovať</button></div>${end}</section>`;
+  const g=t.o.filter((i,j)=>i===j).length;
+  return `<section class="tr">${hd(esc(x.nazov))}${say(g===x.polozky.length?'good':'miss',g===x.polozky.length?'Správne, všetko je na svojom mieste.':`Na správnom mieste: ${g} z ${x.polozky.length}. Takto to má byť:`)}<ol class="tl">${x.polozky.map((p,i)=>`<li class="${t.o[i]===i?'yes':'bad'}"><b>${esc(String(p.rok))}</b><span>${esc(p.t)}${t.o[i]===i?'':`<small>Vy ste mali ${t.o.indexOf(i)+1}. v poradí</small>`}</span></li>`).join('')}</ol>${next}${end}</section>`}
+ if(t.k==='triedenie'){const n=x.polozky.length,pv=t.i?t.l[t.i-1]:null,fb=pv===null?say('','Vyberte skupinu, do ktorej to patrí.'):t.a[pv]===x.polozky[pv].s?say('good',`Správne: „${esc(x.polozky[pv].t)}“ – ${esc(x.skupiny[x.polozky[pv].s])}.`):say('miss',`Nie. „${esc(x.polozky[pv].t)}“ patrí sem: ${esc(x.skupiny[x.polozky[pv].s])}.`);
+  if(t.i<n)return `<section class="tr">${hd(esc(x.nazov))}<p class="it"><small>${t.i+1} z ${n}</small>${esc(x.polozky[t.l[t.i]].t)}</p><div class="hl gp">${x.skupiny.map((s,j)=>`<button type="button" data-h="put" data-i="${j}">${esc(s)}</button>`).join('')}</div>${fb}${end}</section>`;
+  return `<section class="tr">${hd(esc(x.nazov))}${fb}<div class="sk">${x.skupiny.map((s,j)=>`<div><b>${esc(s)}</b><ul>${x.polozky.map((p,i)=>p.s===j?`<li class="${t.a[i]===j?'yes':'bad'}">${esc(p.t)}</li>`:'').join('')}</ul></div>`).join('')}</div>${next}${end}</section>`}
+ return `<section class="tr">${hd(esc(x.o))}<div class="hl">${t.l.map(i=>`<button type="button" data-h="ans" data-i="${i}" class="${t.a===null?'':i===x.s?'yes':i===t.a?'bad':''}"${t.a===null?'':' disabled'}>${esc(x.m[i])}</button>`).join('')}</div>${t.a===null?'':say(t.a===x.s?'good':'miss',(t.a===x.s?'Správne. ':`Nie, správna odpoveď je: ${esc(x.m[x.s])}. `)+esc(x.v||''))+next}${end}</section>`}
+function hstep(b){const z=b.dataset.h,t=hr&&hr.s[hr.i],i=b.dataset.i;let f='.tr h3',keep=`[data-h="${z}"][data-i="${i}"]`+(b.dataset.s?`[data-s="${b.dataset.s}"]`:'');
+ if(z==='go'){hr=null;hgo(b.dataset.k)}else if(z==='end'){hr=null;f='#hb'}
+ else if(z==='next'){if(t.k==='otazky'||PT.includes(t.k)||t.k==='os'||t.k==='triedenie')hr.i++;if(hr.i===hr.s.length){hlast[hr.k]=[hr.g,hr.n];hkeep()}}
+ else{f=keep;
+  if(z==='pick'){const s=b.dataset.s;t.no=null;if(!t.sel||t.sel[0]===s)t.sel=t.sel&&t.sel[1]===i?null:[s,i];
+   else{const o=t.sel[1],L1=s==='l'?i:o,R1=s==='l'?o:i;t.sel=null;if(L1===R1){const v=t.x.find(v=>v.id===L1);t.ok.push(L1);score(L1,!t.bad.has(L1),`${esc(v.l)} – ${esc(String(v.p))}`);if(t.ok.length===t.x.length)f='[data-h=next]';else f='.pr button:not([disabled])'}else{t.bad.add(L1);t.no={l:L1,r:R1}}}}
+  else if(z==='ord'){const j=t.o.indexOf(+i);j<0?t.o.push(+i):t.o.splice(j,1)}
+  else if(z==='chk'){t.done=true;score(t.x.id,t.o.every((v,j)=>v===j),`${esc(t.x.nazov)} (časová os)`);f='[data-h=next]'}
+  else if(z==='put'){const k=t.l[t.i++];t.a[k]=+i;if(t.i===t.l.length){const w=t.x.polozky.filter((p,j)=>t.a[j]!==p.s);score(t.x.id,!w.length,esc(t.x.nazov)+': '+w.map(p=>esc(p.t)).join(', '));f='[data-h=next]'}}
+  else if(z==='ans'){t.a=+i;score(t.x.id,t.a===t.x.s,`${esc(t.x.o)} ${esc(t.x.m[t.x.s])}`);f='[data-h=next]'}}
+ hkeep();draw();const h=document.querySelector(f);if(h)h.focus({preventScroll:true});
+ if(z==='go'||z==='next'||z==='end'){const y=document.querySelector('.tr').getBoundingClientRect().top;if(y<0||y>innerHeight/3)scrollBy({top:y-16})}
+ else{const s=document.querySelector('.tr [data-h=next]')||z!=='pick'&&document.querySelector('.say');if(s){const r=s.getBoundingClientRect();if(r.bottom>innerHeight)scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}}}
+site.hist=()=>({hr,hbad});
+
+// reader: the lecture on the page itself, for reading and for showing in class
+const script=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)});
+let lib=null,pdf=null,zoom=1,turn=0,io=null;
+const load=()=>lib||(lib=script('pdf.worker.min.js').then(()=>script('pdf.min.js')).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js'}).catch(e=>{lib=null;throw e}));
+async function pages(){
+ const me=++turn,box=$('pg'),at=box.scrollHeight?box.scrollTop/box.scrollHeight:0;if(io)io.disconnect();
+ const one=await pdf.getPage(1),v1=one.getViewport({scale:1}),w=Math.min(box.clientWidth-16,1000)*zoom,sc=w/v1.width;if(me!==turn)return;
+ box.replaceChildren();
+ io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);paint(+e.target.dataset.p,e.target,sc,me)}},{root:box,rootMargin:'900px'});
+ for(let n=1;n<=pdf.numPages;n++){const d=document.createElement('div');d.dataset.p=n;d.style.cssText=`width:${w}px;height:${v1.height*sc}px`;box.append(d);io.observe(d)}
+ box.scrollTop=at*box.scrollHeight}
+async function paint(n,d,sc,me){
+ const p=await pdf.getPage(n);if(me!==turn)return;const vp=p.getViewport({scale:sc}),k=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');
+ c.width=vp.width*k;c.height=vp.height*k;c.style.cssText=`width:${vp.width}px;height:${vp.height}px`;c.setAttribute('role','img');c.setAttribute('aria-label','Strana '+n);
+ await p.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[k,0,0,k,0,0]}).promise;if(me!==turn)return;d.style.position='relative';d.append(c);
+ // the links of the PDF, laid over the picture of the page: stills and addresses of the videos
+ const ls=await p.getAnnotations();if(me!==turn)return;
+ for(const l of ls){if(l.subtype!=='Link'||!/^https:\/\//.test(l.url||''))continue;const[x,y,X,Y]=vp.convertToViewportRectangle(l.rect),e=document.createElement('a');
+  e.href=l.url;e.target='_blank';e.rel='noopener noreferrer';e.setAttribute('aria-label',/youtu/.test(l.url)?'Otvoriť video':'Otvoriť odkaz');
+  // a line of text is thin: give the finger more room below and above
+  const h=Math.abs(Y-y),m=Math.max(0,(32-h)/2);e.style.cssText=`left:${Math.min(x,X)}px;top:${Math.min(y,Y)-m}px;width:${Math.abs(X-x)}px;height:${h+2*m}px`;d.append(e)}}
+let cur='';
+$('dn').addEventListener('click',async()=>{$('dn').disabled=true;await save(cur);$('dn').disabled=false;if(msg[own(cur)])$('v').close()});
+
+async function read(id){
+ const l=find(id);if(!l)return;const me=++turn;zoom=1;cur=id;msg[own(id)]='';
+ $('vt').textContent=(l.n==='0'?'':l.n+'. ')+l.t;$('pg').innerHTML='<p>Otváram lekciu…</p>';$('v').showModal();$('pg').focus();
+ try{const[u]=await Promise.all([file(l.f),load()]);if(me!==turn)return;
+  const doc=await pdfjsLib.getDocument({data:u,isEvalSupported:false}).promise;if(me!==turn)return;pdf=doc;$('pg').scrollTop=0;if(site.onread)site.onread();await pages();if(id===own(id))mem.set('naposledy',id);draw()}
+ catch(e){if(me!==turn)return;$('v').close();msg[own(id)]='Lekciu sa nepodarilo otvoriť. Skontrolujte pripojenie alebo obnovte stránku.';draw()}}
+$('v').addEventListener('close',()=>{turn++;if(io)io.disconnect();$('pg').replaceChildren();if(document.fullscreenElement)document.exitFullscreen()});
+$('cl').addEventListener('click',()=>$('v').close());
+const zm=k=>{const z=Math.min(3,Math.max(.5,zoom*k));if(z!==zoom&&pdf){zoom=z;pages()}};
+$('zi').addEventListener('click',()=>zm(1.25));$('zo').addEventListener('click',()=>zm(.8));
+$('fs').hidden=!document.fullscreenEnabled;
+$('fs').addEventListener('click',()=>{(document.fullscreenElement?document.exitFullscreen():$('v').requestFullscreen()).catch(()=>{$('fs').hidden=true})});
+
+const route=()=>{const m=location.hash.match(/^#rocnik-([5-8])$/),z=T&&location.hash==='#trening',e=H&&location.hash==='#dejiny-trening',k=V&&location.hash.match(/^#videa(?:-([678]))?$/);if(k)vy=k[1]||'';year=z?'t':e?'d':k?'v':location.hash==='#maturita'?'m':location.hash==='#dejiny'?'h':location.hash==='#francuzstina'&&L.f.length?'f':location.hash==='#prax'&&L.p.length?'p':m?m[1]:location.hash==='#upravy'?year||'5':'5';draw()};
+addEventListener('hashchange',()=>{if(location.hash==='#upravy')return;$('q').value='';route()});
+// a chosen class opens below the tiles: move down to it, also when it is chosen again
+// the name of the site opens the main page
+$('home').addEventListener('click',e=>{e.preventDefault();if($('app').hidden)return;tr=hr=null;$('q').value='';if(location.hash)location.hash='';else route();scrollTo(0,0)});
+{let go=0;const to=i=>$(i).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),down=()=>to('hero');
+for(const b of document.querySelectorAll('.up'))b.addEventListener('click',()=>{if(tr||hr){tr=hr=null;draw()}to('nav');$('nav').querySelector('a').focus({preventScroll:true})});
+document.addEventListener('click',e=>{const a=e.target.closest('#nav a,a.mat');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(a.hash===location.hash)setTimeout(()=>{$('q').value='';route();down()});else go=1},true);
+addEventListener('hashchange',()=>{if(go){go=0;down()}})}
+// for the owner's edits, second script below
+site.year=()=>year;
+site.read=i=>read(i);
+site.home=()=>{$('q').value='';route()};
+// what the reader shows now: the lecture and the text of the page in view
+site.reader=()=>$('v').open?{id:cur,text:async()=>{const b=$('pg').getBoundingClientRect(),d=[...$('pg').children].find(d=>d.getBoundingClientRect().bottom>b.top+80);if(!pdf||!d||!d.dataset.p)return'';return(await(await pdf.getPage(+d.dataset.p)).getTextContent()).items.map(i=>i.str).join(' ')}}:null;
+site.fresh=async id=>{if(!$('v').open||cur!==id)return;const l=find(id),me=++turn;if(!l)return;const doc=await pdfjsLib.getDocument({data:await file(l.f),isEvalSupported:false}).promise;if(me!==turn)return;pdf=doc;await pages()};
+site.set=async(raw,id,l,m,v,t,h)=>{key=await imp(raw);L=l;L.p=L.p||[];$('pup').hidden=!L.p.length;M=m;V=v;T=t;H=h;sheets=0;$('kvi').hidden=!V;$('tre').hidden=!T;$('dtr').hidden=!H;mem.set('kluc',id+'|'+btoa(String.fromCharCode(...raw)));$('in').hidden=true;$('app').hidden=$('find').hidden=false;route()};
+for(const k of['nav','mat','tre','dej','dtr','kvi','fra','pup'])$(k).addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){$('q').value='';draw()}});
+$('q').addEventListener('input',draw);
+$('x').addEventListener('click',()=>{$('q').value='';draw();$('q').focus()});
+$('list').addEventListener('change',e=>{if(e.target.id==='hb'){hb=e.target.value;draw();$('hb').focus({preventScroll:true});return}const id=e.target.dataset.id;if(!id)return;e.target.checked?done.add(id):done.delete(id);mem.set('viem',JSON.stringify([...done]));if(!$('q').value.trim()&&!'vtd'.includes(year))count()});
+for(const k of['list','last'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.h?hstep(b):b.dataset.z?step(b):b.dataset.j?document.querySelector(`h3[data-l="${b.dataset.j}"]`).scrollIntoView():b.dataset.k?save(b.dataset.k):b.dataset.r.endsWith('/k')?($('kj').dataset.r=b.dataset.r,$('kk').showModal()):read(b.dataset.r)});
+$('kk').addEventListener('click',e=>{const b=e.target.closest('button');if(b||e.target===$('kk'))$('kk').close();if(b&&b.id==='kj')read(b.dataset.r)});
+(async()=>{if(!mem.get('kluc'))$('in').hidden=false;const slow=setTimeout(()=>{if(!L)$('in').hidden=false},4000);try{lock=await(await get('d/lock.json')).json();const[id,k]=mem.get('kluc').split('|');if(k){if(id===(lock.id||lock.data))return await enter(un(k));mem.set('kluc','');fail('Heslo sa zmenilo. Nové heslo nájdete v EduPage.')}}catch{}if(!L)$('in').hidden=false;clearTimeout(slow)})();
+}
+</script>
+<script>
+// videos play on the page itself: every link to YouTube, in the cards and in the lectures, opens this player at its second
+{const $=i=>document.getElementById(i),Y='https://www.youtube-nocookie.com',box=$('yf'),TALL=["-yFOIAPQucw", "-zVTHJR2A-w", "1Vpw80LWvg0", "3kT6s5vnAac", "4q7_vZMnuMc", "65nFwO5pM-8", "6agN87fxgG8", "8OaRbnNmr3I", "9QAoo1htnQA", "A0_TFMURX7A", "E1YSVbyzBsU", "F4L-Cgjinzo", "JBiIg32hqZs", "K_8hWDbuzpo", "L10d1txDS84", "NCaP2CE7ebQ", "NKvsEQEHbhg", "QAMccVkb8lY", "ROCTyOpkYQ4", "U3ie6zZya-Y", "ZGj8A6U8WsM", "aVAMRBWChls", "btvF1SgrpaM", "dHMMN0ME5mE", "e4WpMQ8sW90", "fBJR9jVtgCo", "fKeW1Zrgh6k", "fz19tEdyzcE", "gkR0nycfNqo", "gzXFw3TK0ls", "hU3Uv5gOSo0", "jz4FFAq_Bsk", "kIFfbu19jdY", "kSXHBs6TANY", "m43C3j195mE", "mYtyHN9J4I4", "nLbmTkxPXsQ", "qXfgNQBAgl0", "q_NxIJNfqOM", "r92BR1xpENs", "tEqD0dPlaos", "tpFlWLqkmPo", "twrj9X4kZLg", "uhRzmE0lgQ8", "v012zgdWwug", "xViGO8vo_h0", "zRKXWjnKdEI", "zdclcCQFYqc"];  // TALL: videos filmed upright, list made by tall.py
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="youtu"]');if(!a||a.id==='yl'||/TDEcPx-mb2w/.test(a.href)||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const m=a.href.match(/(?:[?&]v=|youtu\.be\/)([\w-]{11})/),t=a.href.match(/[?&]t=(\d+)/);if(!m)return;e.preventDefault();
+ const h=a.closest('.vk'),f=document.createElement('iframe');
+ $('yt').classList.toggle('tall',TALL.includes(m[1]));
+ $('yn').textContent=h?h.querySelector('h4').textContent:'Video';$('yl').href=a.href;$('ye').hidden=true;
+ f.title=$('yn').textContent;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src=`${Y}/embed/${m[1]}?autoplay=1&playsinline=1&rel=0&hl=sk&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${t?'&start='+t[1]:''}`;
+ // the player reports an error, for example an owner who does not allow other sites, only after it is told that someone listens
+ f.addEventListener('load',()=>f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}',Y));
+ box.replaceChildren(f);if(!$('yt').open)$('yt').showModal()});
+addEventListener('message',e=>{if(e.origin!==Y)return;try{if(JSON.parse(e.data).event==='onError')$('ye').hidden=false}catch{}});
+$('yc').addEventListener('click',()=>$('yt').close());$('yt').addEventListener('click',e=>{if(e.target===$('yt'))$('yt').close()});
+$('yt').addEventListener('close',()=>box.replaceChildren())}
+</script>
+<script>{
+const API='https://api.github.com/repos/abdullovastkdn/teoria-tanca/',$=i=>document.getElementById('k-'+i),B=document.body.classList,N=600000;
+$('tok').href='https://github.com/settings/personal-access-tokens/new?name=Teoria+tanca&description=Teoria+tanca&target_name=abdullovastkdn&expires_in=365&contents=write';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const un=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)),b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(new Blob([b]))});
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),txt=s=>new TextEncoder().encode(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+// same rule as on the pupils' page: capital letters, accents, spaces and hyphens do not matter
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// random ballet words and a number: 5 of about 300 words give 47 bits, 4 give 39
+const WORDS='adagio allegro arabeska attitude balans balerína balet baletka baletky balón barre batéria battement kabriola koda koryfej divertissement duet elevácia šapé glisáda variácia pirueta plié premiéra relevé repríza reverans rond soutenu soubresaut tempo tandem trojica tutu entrée entrechat échappé écarté effacé croisé dégagé développé fondu frappé jeté sissonne assemblé ballonné ballotté brisé renversé tombé coupé passé piqué emboîté failli gargouillade allongé aplomb tendu retiré labuť víla princ princezná kráľ kráľovná kráľovstvo čarodejník zlatovláska šípka luskáčik bábika žizela kopélia sylfida bajadéra korzár pachita raymonda popoluška šeherezáda petruška ohnivák spartakus esmeralda rómeo júlia odetta odília siegfried rotbart aurora florina karabosa myrta albert hilarion svanilda kitri basil klára drosselmeyer solor nikia gamzatti medora konrád desiré oberon titania puk faun nymfa najáda driáda amor kupido merkúr apollo terpsichora múza javisko opona kulisa rampa hľadisko lóža balkón orchester dirigent klavír korepetítor husle harfa flauta čelo hoboj partitúra noty melódia rytmus takt predohra dejstvo obraz scéna rekvizita kostým maska líčidlo garderóba šatňa reflektor svetlo tieň potlesk kytica ruža ovácie prídavok plagát program lístok uvádzač divadlo opera festival súťaž gala turné skúška generálka debut špička stuha gumička kolofónia sukňa tyl čipka korzet pančuchy trikot dres sieťka sponka korunka čelenka diadém vejár tamburína kastanety závoj šál plášť krídla perie flitre korálky mašľa rukavička satén zamat hodváb kvetina veniec girlanda klobúk palička meč koruna žezlo lampáš zrkadlo parkety tyč podložka stolička valčík mazurka polonéza polka čardáš tarantela bolero menuet gavota sarabanda pavana galiarda kankán fandango habanera krakoviak kozáčik odzemok verbunk karička chorovod farandola barkarola nokturno serenáda romanca balada suita symfónia skok obrat krok póza pozícia oblúk línia gesto pantomíma priestor kruh diagonála ansámbel sólista sólistka tanečník tanečnica choreograf pedagóg žiačka partner partnerka lekcia tréning rozcvička únos výdrž rovnováha pružnosť ľahkosť ladnosť pôvab krása vaganova petipa blasis noverre didelot cecchetti tarasov bournonville fokin pavlova taglioni elssler grisi cerrito čajkovskij prokofiev stravinskij adam delibes minkus glazunov mariinskij'.split(' '),pick=n=>{let x;const m=65536-65536%n;do x=crypto.getRandomValues(new Uint16Array(1))[0];while(x>=m);return x%n};
+const words=k=>{for(;;){const s=new Set();while(s.size<k)s.add(WORDS[pick(WORDS.length)]);const p=[...s].join(' ')+' '+(10+pick(90));if(norm(p).length>=k*5)return p}};
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+const derive=async(p,salt,n)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},await crypto.subtle.importKey('raw',txt(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const enc=async(k,b)=>{const iv=rnd(12),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,b)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o};
+const dec=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)));
+const say=(t,good)=>{$('msg').textContent=t;$('msg').hidden=!t;$('msg').classList.toggle('good',!!good);if(t)$('msg').scrollIntoView({block:'nearest'})};
+const show=id=>{if(quiet||teach&&id==='app')return;for(const i of['first','login','ask','app'])$(i).hidden=i!==id;B.toggle('pre',id!=='app');B.toggle('edit',id==='app')};
+let who2,quiet=false,S={},cab=null,state=null,L,M,W,V,T,H,busy=false;
+// d/owner.json {n, salt, box}: the box holds the GitHub key and the pupils' password, locked with the owner's e-mail and password.
+// It is public like the rest of d/, so the owner's password has at least five words. This device keeps a copy, because the site shows a new one only after a few minutes.
+const LS='upravy2',OWN='d/owner.json',who=(m,p)=>m.trim().toLowerCase()+'\n'+norm(p);
+const local=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch{return null}};
+const online=async()=>{const r=await fetch(OWN+'?'+Date.now(),{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('Сайт сейчас не отвечает. Попробуйте позже.');return r.json()};
+let dirty=false,mine=null;
+const box=async()=>{mine={n:N,salt:await b64(cab.salt),box:await b64(await enc(cab.k,txt(JSON.stringify({...S,at:Date.now()}))))};return{path:OWN,sha:await send(txt(JSON.stringify(mine)))}};
+const keep=()=>{dirty=false;try{localStorage.setItem(LS,JSON.stringify(mine))}catch{}};
+
+let last=0;
+async function api(path,body,method,raw){
+ for(let i=0;;i++){
+  if(body){const d=last+800-Date.now();if(d>0)await wait(d);last=Date.now()}
+  let r;try{r=await fetch(API+path,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+S.t,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},body:body&&JSON.stringify(body)})}
+  catch(e){if(i<3){await wait(2000*(i+1));continue}throw Error('Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз.')}
+  if(r.ok)return raw?new Uint8Array(await r.arrayBuffer()):r.json();
+  if((r.status===429||r.status===403&&(r.headers.get('retry-after')||r.headers.get('x-ratelimit-remaining')==='0')||r.status>=500)&&i<4){await wait(1000*Math.min(90,+r.headers.get('retry-after')||(r.status>=500?3:60)));continue}
+  if(r.status===401)throw Object.assign(Error('Ключ GitHub не подходит или закончился. Создайте новый и вставьте его здесь.'),{key:1});
+  if(r.status===403||r.status===404)throw Object.assign(Error('У ключа нет доступа к teoria-tanca. Создайте ключ заново и отметьте этот репозиторий.'),{key:1});
+  throw Error('GitHub ответил ошибкой '+r.status+'. Попробуйте позже.')}}
+const blob=sha=>api('git/blobs/'+sha,null,'GET',1);
+const send=async b=>(await api('git/blobs',{content:await b64(b),encoding:'base64'})).sha;
+
+// one commit without a parent: files locked with an older password do not stay in the history
+async function commit(d){
+ const paths=new Set(d.map(e=>e.path)),tree=[...state.tree.filter(e=>!paths.has(e.path)),...d].map(e=>({path:e.path,mode:e.mode||'100644',type:'blob',sha:e.sha}));
+ const by={name:'abdullovastkdn',email:'abdullovastkdn@users.noreply.github.com'};
+ const c=await api('git/commits',{message:'Aktualizácia stránky',tree:(await api('git/trees',{tree})).sha,parents:[],author:by,committer:by});
+ await api('git/refs/heads/main',{sha:c.sha,force:true},'PATCH');Object.assign(state,{sha:c.sha,tree,at:new Map(tree.map(e=>[e.path,e]))})}
+async function load(){
+ say('Загружаю лекции…',1);
+ const sha=(await api('git/ref/heads/main')).object.sha,tree=(await api('git/trees/'+sha+'?recursive=1')).tree.filter(e=>e.type==='blob'),at=new Map(tree.map(e=>[e.path,e]));
+ const lock=JSON.parse(new TextDecoder().decode(await blob(at.get('d/lock.json').sha)));
+ state={sha,tree,at,lock};await openLock()}
+async function openLock(){
+ let raw;try{raw=await dec(await derive(norm(S.p||''),un(state.lock.salt),state.lock.n),un(state.lock.key))}
+ catch{say(S.p?'Этот пароль сайт не открывает. Введите тот, с которым ученики входят сейчас.':'');show('ask');$('p1').focus();return}
+ state.raw=raw;state.key=await imp(raw);
+ const d=JSON.parse(new TextDecoder().decode(await dec(state.key,await blob(state.at.get('d/'+state.lock.data+'.bin').sha))));
+ M=d.M;W=d.W;who2=d.who;V=d.V;T=d.T;H=d.H;state.L=d.L;if(dirty){say('Сохраняю вход…',1);await commit([await box()]);keep()}
+ reset();say('');show('app');wk();site.set(raw,state.lock.id||state.lock.data,state.L,M,V,T,H);G('jn').textContent=who2||'Úpravy';G('ja').hidden=G('en').hidden=false;B.add('me')}
+function reset(){L={p:[],f:[]};for(const y in state.L)L[y]=state.L[y].map(l=>({...l,n0:l.n,t0:l.t}));$('np').value=''}
+
+const YS=['5','6','7','8','m','h','p','f'],nm=y=>y==='m'?'Maturita':y==='f'?'Baletná francúzština':y==='h'?'Dejiny tanca':y==='p'?'Pedagogicko-umelecká prax':y+'. ročník';
+const changed=l=>!!(l.file||l.gone||!l.f||l.n!==l.n0||l.t!==l.t0);
+const note=l=>l.wait?l.wait:l.gone?'Будет убрана с сайта':!l.f&&!l.file?'Новая, выберите PDF':l.file?(l.made?'PDF готов, проверьте и нажмите «Опубликовать»: ':'Новый PDF: ')+l.file.name:changed(l)?'Изменено':'';
+const count=()=>YS.reduce((s,y)=>s+L[y].filter(changed).length,0)+($('np').value.trim()?1:0);
+function bar(){const c=count();$('bar').hidden=!c&&!busy;if(!busy)$('bs').textContent='Изменений: '+c;$('pub').disabled=$('undo').disabled=busy||jobs>0;if(!busy&&jobs&&c)$('bs').textContent='Подождите, делаю PDF…';$('now').textContent=$('now').dataset.on?S.p:'••••••';$('eye').textContent=$('now').dataset.on?'Скрыть':'Показать'}
+$('eye').addEventListener('click',()=>{const n=$('now');n.dataset.on?delete n.dataset.on:n.dataset.on=1;bar()});
+const more=l=>!!(l.open||!l.f||l.file||l.wait||l.fail);
+function draw(){
+ if(!L)return;const year=site.year();if(year==='v'||year==='t'||year==='d'){$('addp').hidden=true;if(year!=='v'){$('list').innerHTML='<p>Вопросы тренажёра здесь не меняются.</p>';return}$('addp').hidden=true;$('yh').textContent='Картотека движений';$('list').innerHTML='<p>Карточки видео здесь не меняются. Если ролик нужно добавить, убрать или заменить, напишите Claude.</p>';return bar()}$('yh').textContent='Правки: '+nm(year);const mat=year==='m';$('addp').hidden=mat;
+ $('list').innerHTML=L[year].map((l,i)=>`<div class="r${more(l)?' op':''}${l.gone?' gone':changed(l)?' new':''}" data-i="${i}"><input type="text" data-n inputmode="decimal" aria-label="Номер" value="${esc(l.n)}"${mat||l.gone?' disabled':''}><input type="text" data-t aria-label="Название" value="${esc(l.t)}"${l.gone?' disabled':''}><div class="a">${l.f&&!l.gone?'<button type="button" data-o>Открыть</button>':''}${mat?'':`<button type="button" data-x>${l.gone?'Вернуть':'Убрать'}</button>`}${l.f&&!l.gone?`<button type="button" data-m aria-expanded="${more(l)}" aria-label="Ещё для этой лекции"><span>Файлы</span><i>⋯</i></button>`:''}</div><div class="a f"${more(l)?'':' hidden'}>${l.d?'<button type="button" data-d>Скачать Word</button>':l.w&&W?`<a class="b" target="_blank" rel="noopener noreferrer" href="${esc(W+encodeURI(l.w)+'?web=1')}">Открыть Word</a>`:''}${l.gone?'':`<label class="b" style="margin:0"${l.d&&!l.fail?' hidden':''}>${l.f?'Заменить PDF':'Выбрать PDF'}<input type="file" accept="application/pdf,.pdf"></label><label class="b${l.wait?' off':''}" style="margin:0">${l.f?'Заменить Word':'Выбрать Word'}<input type="file" data-w accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"${l.wait?' disabled':''}></label>${l.made&&l.file?'<button type="button" data-v>Посмотреть PDF</button>':''}${l.v&&l.v.length&&!l.wait?`<select data-h aria-label="Прежние версии"><option value="">Прежние версии</option>${l.v.map((v,i)=>`<option value="${i}">до ${esc(when(v.r||v.a))}</option>`).join('')}</select>`:''}`}</div><small>${esc(note(l))}</small></div>`).join('');
+ bar()}
+const at=e=>L[site.year()][+e.target.closest('.r').dataset.i];
+$('list').addEventListener('input',e=>{if(e.target.type==='file')return;const l=at(e);if('n'in e.target.dataset)l.n=e.target.value.trim().replace(',','.');else l.t=e.target.value;const r=e.target.closest('.r');r.classList.toggle('new',changed(l));r.querySelector('small').textContent=note(l);bar()});
+$('list').addEventListener('change',async e=>{if('h'in e.target.dataset){const i=e.target.value,l=at(e);return i===''?0:back(l,+i)}if(e.target.type!=='file')return;const l=at(e),f=e.target.files[0];if(!f)return;if('w'in e.target.dataset){word(l,f);e.target.value='';return}
+ let h;try{h=new TextDecoder('latin1').decode(await f.slice(0,5).arrayBuffer())}catch{say('Файл не удалось прочитать. Если он в iCloud, сначала откройте его, чтобы он загрузился на устройство.');return draw()}
+ if(h!=='%PDF-')say('Это не PDF. Откройте файл в Word или Pages, сохраните его как PDF и выберите этот PDF.');else if(f.size>4e7)say('Этот PDF больше 40 МБ, ученикам он будет открываться слишком долго. Уменьшите картинки.');else{l.file=f;l.docx=null;l.made=0;say('')}draw()});
+$('list').addEventListener('click',e=>{const mb=e.target.closest('[data-m]');if(mb){const l=at(e);l.open=!more(l);return draw()}if('o'in e.target.dataset){const l=at(e),id=site.year()+'/'+l.n0;if(toTeach())site.read(id);return}if('d'in e.target.dataset)return void down(at(e));if('v'in e.target.dataset)return void open(URL.createObjectURL(at(e).file),'_blank');if(!('x'in e.target.dataset))return;const l=at(e);if(!l.f)L[site.year()].splice(L[site.year()].indexOf(l),1);else l.gone=!l.gone;draw()});
+$('add').addEventListener('click',()=>{const year=site.year(),n=Math.max(0,...L[year].map(l=>parseInt(l.n)||0))+1;L[year].push({n:String(n),t:'',f:''});draw();$('list').lastElementChild.querySelector('[data-t]').focus()});
+$('np').addEventListener('input',bar);
+$('gen').addEventListener('click',()=>{$('np').value=words(4);bar()});
+$('undo').addEventListener('click',()=>{reset();say('');draw()});
+
+function check(){
+ const p=$('np').value.trim();if(p&&norm(p).length<16)return'Новый пароль слишком короткий: нужно не меньше 16 букв без пробелов.';
+ for(const y of YS){const s=new Set();for(const l of L[y])if(!l.gone){const w=`${nm(y)}, лекция ${l.n||'без номера'}: `;
+  if(y!=='m'&&!/^[1-9]\d?(\.\d)?$/.test(l.n))return w+'номер должен быть вида 7 или 6.1.';if(s.has(l.n))return w+'такой номер уже есть.';s.add(l.n);
+  if(!l.t.trim())return w+'напишите название.';if(!l.f&&!l.file)return w+'выберите PDF.'}
+  if(!s.size&&y!=='f'&&y!=='p')return nm(y)+': должна остаться хотя бы одна лекция.'}}
+async function publish(){
+ let ok=false;const bad=check();if(bad)return say(bad);
+ busy=true;say('');draw();for(const e of $('app').querySelectorAll('input,button'))e.disabled=true;
+ const st=t=>$('bs').textContent=t;
+ try{
+  st('Проверяю…');if((await api('git/ref/heads/main')).object.sha!==state.sha)throw Error('Сайт тем временем изменился. Обновите страницу и повторите изменения.');
+  const np=$('np').value.trim(),raw=np?rnd(32):state.raw,key=np?await imp(raw):state.key,all=YS.flatMap(y=>L[y].filter(l=>!l.gone)),work=all.filter(l=>np||l.file),d=[],out={},ids=new Map();let i=0;
+  for(const l of all){
+   if(!np&&!l.file){d.push({path:`d/${l.f}.bin`,sha:state.at.get(`d/${l.f}.bin`).sha});ids.set(l,l.f);continue}
+   st(`Загружаю ${++i} из ${work.length}. Не закрывайте страницу.`);
+   const b=l.file?new Uint8Array(await l.file.arrayBuffer()):await dec(state.key,await blob(state.at.get(`d/${l.f}.bin`).sha)),id=hex(rnd(8));
+   d.push({path:`d/${id}.bin`,sha:await send(await enc(key,b))});ids.set(l,id)}
+  // Word goes with its PDF; a PDF given without Word leaves the lecture without one, so that the two never differ
+  for(const l of all)if(l.file){st('Сохраняю Word…');l.d2=l.docx?await wput(l.docx):null;l.v2=[...(l.d?[{...l.d,r:Date.now()}]:[]),...(l.v||[])].slice(0,12)}
+  // the question sheets and summaries go with their lecture
+  for(const l of all)if(l.x){const x={};for(const k in l.x){let id=l.x[k],sha=state.at.get(`d/${id}.bin`).sha;if(np){st('Загружаю листы с вопросами. Не закрывайте страницу.');sha=await send(await enc(key,await dec(state.key,await blob(sha))));id=hex(rnd(8))}d.push({path:`d/${id}.bin`,sha});x[k]=id}l.x2=x}
+  // the video cards: their picture sheets go along, and a card follows its lecture to the new number
+  let V2;if(V){V2={s:[]};for(const f of V.s){let id=f,sha=state.at.get(`d/${f}.bin`).sha;if(np){sha=await send(await enc(key,await dec(state.key,await blob(sha))));id=hex(rnd(8))}d.push({path:`d/${id}.bin`,sha});V2.s.push(id)}}
+  st('Сохраняю…');
+  // the reading lists of the exam topics follow a lecture to its new number
+  const to=new Map();for(const y of['5','6','7','8'])for(const l of L[y])if(l.f)to.set(y+'/'+l.n0,l.gone?null:y+'/'+l.n);
+  const M2=M.map((m,k)=>({...m,t:(x=>x&&x.t!==x.t0?x.t.trim():m.t)(L.m.find(l=>l.n===String(k+1))),l:m.l.map(r=>to.has(r)?to.get(r):r).filter(Boolean)}));
+  if(V)V2.v=V.v.map(v=>({...v,l:to.get(v.l)||v.l}));
+  for(const y of YS)out[y]=L[y].filter(l=>!l.gone).map(l=>({n:l.n,t:l.t.trim(),f:ids.get(l),w:l.w,q:l.q,x:l.x2,...(l.file?{d:l.d2||undefined,v:l.v2.length?l.v2:undefined}:{d:l.d,v:l.v})})).sort((a,b)=>{const[p,q]=a.n.split('.'),[r,s]=b.n.split('.');return p-r||(q||0)-(s||0)});
+  const data=hex(rnd(8));d.push({path:`d/${data}.bin`,sha:await send(await enc(key,txt(JSON.stringify({L:out,M:M2,W,who:who2,V:V2,T,H}))))});
+  const lock={...state.lock,data};if(np){const salt=rnd(16);Object.assign(lock,{n:N,salt:await b64(salt),key:await b64(await enc(await derive(norm(np),salt,N),raw)),id:data})}else lock.id=state.lock.id||state.lock.data;
+  d.push({path:'d/lock.json',sha:await send(txt(JSON.stringify(lock)))});
+  if(np)S.p=np;d.push(await box());
+  state.tree=state.tree.filter(e=>!e.path.startsWith('d/'));await commit(d);keep();ok=true;
+  await load();say('Готово. На сайте учеников изменения появятся через несколько минут.'+(np?' Новый пароль отправьте в EduPage: '+np:''),1)}
+ catch(e){say((e&&e.message||'Не получилось.')+(ok?' Правка уже сохранена, обновите страницу.':' На сайте пока ничего не изменилось.'))}
+ busy=false;for(const e of $('app').querySelectorAll('input,button'))e.disabled=false;draw();return ok}
+$('pub').addEventListener('click',publish);
+// A small Word editor: changes only the text of paragraphs in word/document.xml; every other part of the file is copied byte for byte.
+const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const pump=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=~0;for(const x of b)c=CT[(c^x)&255]^(c>>>8);return~c>>>0};
+function unzip(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.length);let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out=[];
+ for(let i=0;i<n;i++){if(v.getUint32(p,true)!==0x02014b50)throw Error('zip');
+  const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),at=v.getUint32(p+42,true),cs=v.getUint32(p+20,true),ds=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true);
+  out.push({nb:b.slice(p+46,p+46+nl),name:new TextDecoder().decode(b.subarray(p+46,p+46+nl)),m:v.getUint16(p+10,true),fl:v.getUint16(p+8,true)&~8,crc:v.getUint32(p+16,true),us:v.getUint32(p+24,true),raw:b.slice(ds,ds+cs)});p+=46+nl+xl+cl}
+ return out}
+const part=async(z,name)=>{const e=z.find(e=>e.name===name);return e&&(e.m?pump(e.raw,new DecompressionStream('deflate-raw')):e.raw)};
+function zip(es){
+ const bits=[],dir=[];let at=0;
+ for(const e of es){const h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);
+  for(const[w,o]of[[h,6],[c,8]]){w.setUint16(o,e.fl,true);w.setUint16(o+2,e.m,true);w.setUint16(o+4,0,true);w.setUint16(o+6,0x21,true);w.setUint32(o+8,e.crc,true);w.setUint32(o+12,e.raw.length,true);w.setUint32(o+16,e.us,true);w.setUint16(o+20,e.nb.length,true)}
+  c.setUint32(42,at,true);bits.push(h,e.nb,e.raw);dir.push(c,e.nb);at+=30+e.nb.length+e.raw.length}
+ const len=dir.reduce((s,x)=>s+x.byteLength,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,es.length,true);end.setUint16(10,es.length,true);end.setUint32(12,len,true);end.setUint32(16,at,true);
+ return new Blob([...bits,...dir,end]).arrayBuffer().then(b=>new Uint8Array(b))}
+
+const isW=(n,t)=>n.nodeType===1&&n.namespaceURI===WNS&&n.localName===t,kid=(n,t)=>[...n.childNodes].find(c=>isW(c,t));
+const val=(n,t)=>{const k=n&&kid(n,t);return k?k.getAttributeNS(WNS,'val')??'1':null};
+// the text of a paragraph as pieces: a piece is a w:t, a tab or a line break; text boxes and drawings are not touched
+function pieces(p){const out=[];(function walk(n){for(const c of n.childNodes){if(c.nodeType!==1)continue;
+  if(isW(c,'r')){for(const x of c.childNodes){if(isW(x,'t'))out.push({x,r:c,s:x.textContent});else if(isW(x,'tab'))out.push({x,r:c,s:'\t',one:1});else if(isW(x,'cr')||isW(x,'br')&&!x.getAttributeNS(WNS,'type'))out.push({x,r:c,s:'\n',one:1})}}
+  else if(c.namespaceURI===WNS&&['hyperlink','ins','smartTag','sdt','sdtContent'].includes(c.localName))walk(c)}})(p);return out}
+const ptext=p=>pieces(p).map(x=>x.s).join('');
+// word by word comparison: what stays keeps its formatting
+function diff(a,b){
+ const t=s=>s.match(/[\p{L}\p{M}\p{N}]+|\s|[^\p{L}\p{M}\p{N}\s]/gu)||[],A=t(a),B=t(b);let s=0,e=0;while(s<A.length&&s<B.length&&A[s]===B[s])s++;while(e<A.length-s&&e<B.length-s&&A[A.length-1-e]===B[B.length-1-e])e++;
+ const X=A.slice(s,A.length-e),Y=B.slice(s,B.length-e),n=X.length,m=Y.length,ops=[];let pos=A.slice(0,s).join('').length;
+ if(n*m>4e6)return[{at:pos,del:X.join('').length,ins:Y.join('')}];
+ const W=m+1,T=new Uint16Array((n+1)*W);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i*W+j]=X[i]===Y[j]?T[(i+1)*W+j+1]+1:Math.max(T[(i+1)*W+j],T[i*W+j+1]);
+ let i=0,j=0,o=null;while(i<n||j<m){if(i<n&&j<m&&X[i]===Y[j]){pos+=X[i].length;i++;j++;o=null;continue}if(!o)ops.push(o={at:pos,del:0,ins:''});if(j>=m||i<n&&T[(i+1)*W+j]>=T[i*W+j+1]){o.del+=X[i].length;pos+=X[i].length;i++}else o.ins+=Y[j++]}
+ return ops}
+const mk=(d,t)=>d.createElementNS(WNS,'w:'+t);
+function setT(x,s){const d=x.ownerDocument,ps=s.split(/([\n\t])/);let last=x;x.textContent=ps[0];x.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+ for(const q of ps.slice(1)){if(!q)continue;const e=mk(d,q==='\n'?'br':q==='\t'?'tab':'t');if(e.localName==='t'){e.textContent=q;e.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve')}last.after(e);last=e}}
+function setText(p,now){
+ const ps=pieces(p),was=ps.map(x=>x.s).join('');if(was===now)return false;const d=p.ownerDocument;
+ if(!ps.length){const r=mk(d,'r'),t=mk(d,'t'),pr=kid(p,'pPr'),rp=pr&&kid(pr,'rPr');if(rp)r.append(rp.cloneNode(true));r.append(t);p.append(r);setT(t,now);return true}
+ const keep=ps.map(x=>x.s.split('')),pre=ps.map(()=>({}));let base=0;const start=ps.map(x=>{const b=base;base+=x.s.length;return b});
+ const where=i=>{let k=ps.length-1;while(k>0&&start[k]>i)k--;return k};
+ for(const o of diff(was,now)){
+  for(let i=o.at;i<o.at+o.del;i++){const k=where(i);keep[k][i-start[k]]=''}
+  if(!o.ins)continue;
+  // new text takes the look of the replaced text, otherwise of the letter before it
+  let i=o.del?o.at:o.at-1;if(i<0)i=0;let k=where(i),off=i-start[k],after=o.del?0:o.at>0;
+  if(ps[k].one){const q=[k-1,k+1].find(q=>ps[q]&&!ps[q].one&&ps[q].r===ps[k].r&&(q===k+1)===!!after);if(q!==undefined){k=q;off=after?0:ps[q].s.length-1;after=!after}}
+  (pre[k][after?off+1:off]??=[]).push(o.ins)}
+ ps.forEach((x,k)=>{let s='';for(let i=0;i<=keep[k].length;i++)s+=(pre[k][i]||[]).join('')+(keep[k][i]??'');if(s===x.s)return;
+  if(x.one){if(!s){x.x.remove();return}const t=mk(d,'t');const has=s.includes(x.s),[a,b]=has?[s.slice(0,s.indexOf(x.s)),s.slice(s.indexOf(x.s)+1)]:[s,''];if(a){x.x.before(t);setT(t,a)}if(b){const u=mk(d,'t');x.x.after(u);setT(u,b)}if(!has)x.x.remove();return}
+  setT(x.x,s)});
+ return true}
+function newPara(after,s){const d=after.ownerDocument,p=mk(d,'p'),pr=kid(after,'pPr');if(pr){const c=pr.cloneNode(true);for(const t of['sectPr','pageBreakBefore'])kid(c,t)?.remove();p.append(c)}
+ const ps=pieces(after).filter(x=>!x.one).sort((a,b)=>b.s.length-a.s.length)[0],r=mk(d,'r'),t=mk(d,'t'),rp=ps&&kid(ps.r,'rPr');if(rp)r.append(rp.cloneNode(true));r.append(t);p.append(r);setT(t,s);after.after(p);return p}
+const hasArt=p=>!!p.getElementsByTagNameNS(WNS,'drawing').length||!!p.getElementsByTagNameNS(WNS,'pict').length||!!p.getElementsByTagNameNS(WNS,'sectPr').length;
+function dropPara(p){const only=isW(p.parentNode,'tc')&&[...p.parentNode.childNodes].filter(c=>isW(c,'p')).length<2;if(only||hasArt(p))setText(p,'');else p.remove()}
+async function openDocx(b){
+ const z=unzip(b),x=new TextDecoder().decode(await part(z,'word/document.xml')),doc=new DOMParser().parseFromString(x,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('xml');
+ const rel={},rx=await part(z,'word/_rels/document.xml.rels');if(rx)for(const r of new DOMParser().parseFromString(new TextDecoder().decode(rx),'application/xml').documentElement.children)rel[r.getAttribute('Id')]=r.getAttribute('Target');
+ return{doc,rel,body:kid(doc.documentElement,'body'),img:async id=>{const t=rel[id];if(!t||!/\.(png|jpe?g|gif|webp)$/i.test(t))return null;const u=await part(z,'word/'+t.replace(/^\/word\//,''));return u&&URL.createObjectURL(new Blob([u],{type:/png$/i.test(t)?'image/png':/gif$/i.test(t)?'image/gif':/webp$/i.test(t)?'image/webp':'image/jpeg'}))},
+  save:async()=>{let s=new XMLSerializer().serializeToString(doc);const h=x.match(/^\s*<\?xml[^>]*\?>/);if(!/^\s*<\?xml/.test(s)&&h)s=h[0]+s;const u=new TextEncoder().encode(s),e=z.find(e=>e.name==='word/document.xml');
+   return zip(await Promise.all(z.map(async q=>q===e?{...q,m:8,crc:crc(u),us:u.length,raw:await pump(u,new CompressionStream('deflate-raw'))}:q)))}}}
+
+// Word -> PDF on GitHub (branch "prevod", LibreOffice). Word and PDF travel locked with S.w; the same key is the repository secret PDF_KEY.
+let jobs=0,line=Promise.resolve(),seen=false;
+const BR='heads/prevod',hx=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
+const wk=()=>{$('wk').hidden=!(L&&(!S.w||wk.again));$('wk2').hidden=!S.w&&!wk.n};
+async function toPdf(word,st){
+ const k=await imp(hx(S.w)),id=hex(rnd(8)),sha=await send(await enc(k,word));let mine;
+ for(let i=0;;i++){
+  const head=(await api('git/ref/'+BR)).object.sha,base=(await api('git/commits/'+head)).tree.sha;
+  mine=(await api('git/commits',{message:'Word',tree:(await api('git/trees',{base_tree:base,tree:[{path:`in/${id}.bin`,mode:'100644',type:'blob',sha}]})).sha,parents:[head]})).sha;
+  try{await api('git/refs/'+BR,{sha:mine},'PATCH');break}catch(e){if(i>2)throw e;await wait(3000)}}
+ const t0=Date.now();
+ for(;;){await wait(5000);st(Math.round((Date.now()-t0)/1000));
+  const now=(await api('git/ref/'+BR)).object.sha;
+  if(now!==mine){const t=(await api('git/trees/'+now+'?recursive=1')).tree,f=t.find(e=>e.path===`out/${id}.bin`),x=t.find(e=>e.path===`out/${id}.err`);
+   if(f){const b=await dec(k,await blob(f.sha));if(new TextDecoder('latin1').decode(b.subarray(0,5))!=='%PDF-')throw Error('GitHub вернул не PDF. Попробуйте ещё раз.');return b}
+   if(x){if(new TextDecoder().decode(await blob(x.sha)).trim()==='key'){wk.again=true;wk();throw Error('Ключ для PDF в GitHub не найден или другой. Повторите настройку внизу страницы.')}throw Object.assign(Error('Из этого файла Word не получился PDF. Сохраните его как PDF сами и нажмите «Заменить PDF».'),{bad:1})}}
+  if(Date.now()-t0>4e5)throw Object.assign(Error('GitHub не ответил за 6 минут. Попробуйте позже или сохраните лекцию как PDF сами и нажмите «Заменить PDF».'),{bad:1})}}
+async function word(l,f){
+ if(!S.w){wk.again=true;wk();$('wk').scrollIntoView();return say('Сначала один раз настройте кнопку «Заменить Word», шаги ниже.')}
+ let b;try{b=new Uint8Array(await f.arrayBuffer())}catch{return say('Файл не удалось прочитать. Если он в OneDrive или iCloud, сначала откройте его, чтобы он загрузился на устройство.')}
+ if(b[0]!==0x50||b[1]!==0x4b||!/\.docx$/i.test(f.name))return say('Это не файл Word. Выберите файл, который заканчивается на .docx.');
+ if(b.length>2.5e7)return say('Этот файл Word больше 25 МБ. Уменьшите в нём картинки.');
+ say('');jobs++;l.wait='В очереди…';draw();
+ const old=line;let go;line=new Promise(r=>go=r);await old;
+ const live=()=>L&&YS.some(y=>L[y].includes(l)),put=t=>{l.wait=t;if(!live())return;const i=site.year()&&L[site.year()]?L[site.year()].indexOf(l):-1,r=i>=0&&$('list').querySelector(`.r[data-i="${i}"] small`);if(r)r.textContent=t};
+ try{put('Отправляю Word…');const pdf=await toPdf(b,s=>put(`Делаю PDF, обычно это около минуты. Прошло ${s} с. Не закрывайте страницу.`));
+  if(live()){l.docx=b;l.file=new File([pdf],f.name.replace(/\.docx$/i,'.pdf'),{type:'application/pdf'});l.made=1;wk.again=false}}
+ catch(e){if(e&&e.bad)l.fail=1;say('«'+l.t+'»: '+(e&&e.message||'PDF не получился.')+' На сайте ничего не изменилось.')}
+ delete l.wait;jobs--;go();if(L){wk();draw()}}
+$('wc').addEventListener('click',async()=>{wk.n=wk.n||S.w||hex(rnd(32));$('wk2').hidden=false;
+ try{await navigator.clipboard.writeText(wk.n);$('wcs').textContent='Скопировано.'}catch{const i=$('wv');i.hidden=false;i.value=wk.n;i.select();$('wcs').textContent='Скопируйте эту строку.'}});
+$('wd').addEventListener('click',async()=>{const b=$('wd');b.disabled=true;
+ try{if(S.w!==wk.n){if(busy||jobs)throw Error('Подождите, пока закончится обновление.');
+   say('Сохраняю…',1);if((await api('git/ref/heads/main')).object.sha!==state.sha)throw Error('Сайт тем временем изменился. Обновите страницу и повторите.');
+   const was=S.w;S.w=wk.n;try{await commit([await box()]);keep()}catch(e){S.w=was;throw e}}
+  wk.again=false;$('wv').value='';$('wv').hidden=true;$('wcs').textContent='';wk();say('Настройка сохранена. Теперь нажмите «Заменить Word» у любой лекции.',1)}
+ catch(e){say(e&&e.message||'Не получилось сохранить.')}b.disabled=false});
+
+// The site holds the main version: every lecture has its Word file (l.d={i,k,a}) on the branch "word", each locked with its own key k; the keys are in the site's data.
+// Earlier versions (l.v, newest first) stay on that branch. PDF and Word are always published together.
+const WB='heads/word';let wtree=null;
+async function wput(b){const k=rnd(32),i=hex(rnd(8)),sha=await send(await enc(await imp(k),b));
+ for(let n=0;;n++){const head=(await api('git/ref/'+WB)).object.sha,base=(await api('git/commits/'+head)).tree.sha,c=await api('git/commits',{message:'Word',tree:(await api('git/trees',{base_tree:base,tree:[{path:`w/${i}.bin`,mode:'100644',type:'blob',sha}]})).sha,parents:[head]});
+  try{await api('git/refs/'+WB,{sha:c.sha},'PATCH');break}catch(e){if(n>2)throw e;await wait(2000)}}
+ if(wtree)wtree.set(i,sha);return{i,k:hex(k),a:Date.now()}}
+async function wget(d){if(!wtree||!wtree.has(d.i)){const h=(await api('git/ref/'+WB)).object.sha;wtree=new Map((await api('git/trees/'+h+'?recursive=1')).tree.filter(e=>e.path.startsWith('w/')).map(e=>[e.path.slice(2,-4),e.sha]))}
+ if(!wtree.has(d.i))throw Error('Word k tejto lekcii sa nenašiel.');return dec(await imp(hx(d.k)),await blob(wtree.get(d.i)))}
+const G=i=>document.getElementById(i);
+let teach=false,ed=null,saving=null;
+const own1=id=>{const[y,n,x]=(id||'').split('/');return !x&&L&&L[y]?L[y].find(l=>l.n===n):null};
+const pen=()=>{const r=site.reader(),l=teach&&r&&own1(r.id);G('op').hidden=!l||!l.d;G('op').disabled=G('ow').disabled=!!saving;G('ow').hidden=G('op').hidden;if(!G('dn').disabled)G('dn').textContent=G('op').hidden?'Stiahnuť':'PDF'};
+site.onread=pen;
+function toast(t,b){const o=G('os');o.hidden=!t;G('ot').textContent=t||'';G('ob').hidden=!b;G('ob').onclick=b||null;(G('oe').open?G('oe'):G('v').open?G('v'):document.body).append(o)}
+function toTeach(){if(count()||jobs){say('Сначала опубликуйте или отмените изменения внизу.');return false}teach=true;B.remove('edit','pre');document.getElementById('cab').hidden=true;history.pushState(null,'',location.pathname);site.home();scrollTo(0,0);pen();return true}
+$('teach').addEventListener('click',toTeach);
+const nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0400-\u04ff]/g,'');
+
+// the editor: paragraphs of the Word file as text that can be changed; pictures and tables stay where they are
+async function openEd(){
+ const r=site.reader(),l=r&&own1(r.id);if(!l||!l.d||saving)return;G('op').disabled=true;toast('Otváram text…');
+ try{
+  const d=await openDocx(await wget(l.d)),box=G('oc');ed={id:r.id,l,d,base:l.d.i,urls:[]};box.replaceChildren();
+  const num=p=>{const q=kid(p,'pPr');return q&&kid(q,'numPr')},on=(rp,t)=>{const v=val(rp,t);return v!==null&&!['0','false','none'].includes(v)};
+  const fill=(e,p)=>{for(const x of pieces(p)){const s=document.createElement('span'),rp=kid(x.r,'rPr');s.textContent=x.s;if(rp){if(on(rp,'b'))s.style.fontWeight=700;if(on(rp,'i'))s.style.fontStyle='italic'}e.append(s)}};
+  const block=p=>{const e=document.createElement('div'),pr=kid(p,'pPr'),sz=Math.max(0,...[...p.getElementsByTagNameNS(WNS,'sz')].map(x=>+x.getAttributeNS(WNS,'val')));e.className='ep'+(num(p)?' li':'');e.contentEditable='true';e.spellcheck=false;e.lang='sk';if(sz>26)e.style.fontSize=Math.min(1.7,sz/24)+'em';const ps=pr&&val(pr,'pStyle')||'';if(/nadpis|heading|title|n[aá]zov/i.test(ps)||pr&&val(pr,'outlineLvl')!==null){e.classList.add('eh');if(/^(heading1|title|n[aá]zov|nadpis1)$/i.test(ps))e.style.fontSize='1.3em'}if(pr&&val(pr,'jc')==='center')e.style.textAlign='center';e.p=p;fill(e,p);e.was=e.textContent;return e};
+  const pics=async(p,h)=>{for(const b of p.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')){const g=document.createElement('img');g.alt='Obrázok';h.append(g);const u=await d.img(b.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')).catch(()=>null);if(u){ed?.urls.push(u);g.src=u}else g.remove()}};
+  (function walk(n,to){for(const c of n.childNodes){if(isW(c,'p')){if(c.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip').length){const h=document.createElement('div');h.className='ei';to.append(h);pics(c,h)}if(ptext(c)||!hasArt(c))to.append(block(c))}
+   else if(isW(c,'tbl')){const t=document.createElement('table');for(const tr of c.childNodes)if(isW(tr,'tr')){const R=t.insertRow();for(const tc of tr.childNodes)if(isW(tc,'tc')){const C=R.insertCell();C.colSpan=+val(kid(tc,'tcPr'),'gridSpan')||1;walk(tc,C)}}to.append(t)}
+   else if(isW(c,'sdt')||isW(c,'sdtContent'))walk(c,to)}})(d.body,box);
+  G('on').textContent=G('vt').textContent;G('oe').showModal();toast('');gramOn();
+  const pg=nrm(await r.text()),all=[...box.querySelectorAll('.ep')],hit=all.find(e=>{const s=nrm(e.was);return s.length>11&&pg.includes(s.slice(0,40))});if(hit)hit.scrollIntoView({block:'start'});else box.scrollTop=0;
+ }catch(e){toast('');ed=null;toast(e&&e.message&&/[а-я]/i.test(e.message)?'Text sa nepodarilo otvoriť. Skontrolujte pripojenie a skúste to znova.':(e&&e.message||'Text sa nepodarilo otvoriť.'));setTimeout(()=>{if(!saving)toast('')},6000)}
+ pen()}
+const eps=()=>[...G('oc').querySelectorAll('.ep')],edited=()=>eps().filter(e=>e.neu?e.textContent.trim():e.textContent!==e.was);
+const addAfter=(e,t)=>{const n=document.createElement('div');n.className=e.className.replace(' hot','');n.style.cssText=e.style.cssText;n.contentEditable='true';n.spellcheck=false;n.lang='sk';n.neu=1;n.was='';n.textContent=t;e.after(n);n.focus();return n};
+G('oc').addEventListener('beforeinput',e=>{const el=e.target.closest&&e.target.closest('.ep');if(!el)return;
+ if(/^format/.test(e.inputType))return e.preventDefault();
+ if(e.inputType==='insertParagraph'||e.inputType==='insertLineBreak'){e.preventDefault();const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();const q=document.createRange();q.selectNodeContents(el);q.setStart(r.endContainer,r.endOffset);const t=q.toString();q.deleteContents();addAfter(el,t)}});
+G('oc').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*[\r\n]+\s*/g,' '))});
+G('oc').addEventListener('drop',e=>e.preventDefault());
+G('oc').addEventListener('input',e=>{const el=e.target.closest('.ep');if(el){el.classList.toggle('ch',el.textContent!==el.was);gramSoon(el)}});
+const closeEd=()=>{gramOff();for(const u of ed?ed.urls:[])URL.revokeObjectURL(u);ed=null;G('oc').replaceChildren();if(G('oe').open)G('oe').close();pen()};
+const askClose=()=>{if(edited().length)G('oq').hidden=false;else closeEd()};
+G('ox').addEventListener('click',askClose);G('oe').addEventListener('cancel',e=>{e.preventDefault();askClose()});
+G('oq1').addEventListener('click',()=>{G('oq').hidden=true});G('oq2').addEventListener('click',()=>{G('oq').hidden=true;closeEd()});
+G('op').addEventListener('click',openEd);
+G('ow').addEventListener('click',async()=>{const r=site.reader(),l=r&&own1(r.id);if(!l||!l.d)return;G('ow').disabled=true;toast('Sťahujem Word…');try{await down(l,1);toast('')}catch{toast('Word sa nepodarilo stiahnuť. Skúste to znova.');setTimeout(()=>toast(''),6000)}G('ow').disabled=false});
+G('oz').addEventListener('click',async()=>{
+ if(!edited().length)return closeEd();if(gramAsk())return;
+ if(!S.w){toast('Ukladanie ešte nie je nastavené. Otvorte Úpravy a dokončite krok s kľúčom.');setTimeout(()=>toast(''),8000);return}
+ G('oz').disabled=true;
+ try{
+  // new paragraphs follow the paragraph they were written after
+  for(const e of eps())if(e.neu){const b=e.previousElementSibling,at=b.p||b.at;if(e.p)setText(e.p,e.textContent);else if(e.textContent.trim())e.p=newPara(at,e.textContent);else e.at=at}else if(e.textContent!==e.was)e.t2=e.textContent
+  for(const e of eps())if(!e.neu&&e.t2!==undefined){if(!e.t2.trim()&&e.was.trim())dropPara(e.p);else setText(e.p,e.t2)}
+  const b=await ed.d.save();await openDocx(b);const job={id:ed.id,base:ed.base,b};closeEd();keepSave(job)}
+ catch(e){toast('Text sa nepodarilo uložiť. Skúste to znova.');setTimeout(()=>toast(''),8000)}
+ G('oz').disabled=false});
+const slow=t=>{const m=String(t||'');return /интернет|связи/i.test(m)?'nie je pripojenie na internet':/Ключ для PDF/.test(m)?'kľúč pre PDF v GitHube chýba, otvorte Úpravy':/ключ/i.test(m)?'kľúč GitHub už neplatí, otvorte Úpravy':/не ответил/.test(m)?'GitHub teraz neodpovedá':/[а-я]/i.test(m)?'skúste to o chvíľu':m};
+async function keepSave(job){
+ saving=job;pen();const t0=Date.now(),st=t=>toast(t);let why='';
+ try{
+  if(!job.pdf){st('Ukladám opravu. Môžete pokračovať v čítaní.');job.pdf=await toPdf(job.b,s=>st(`Ukladám opravu, zvyčajne to trvá asi minútu (${s} s). Môžete pokračovať v čítaní.`))}
+  if((await api('git/ref/heads/main')).object.sha!==state.sha)await load();
+  const l=own1(job.id);if(!l)throw Error('táto lekcia už na stránke nie je');const two=l.d&&l.d.i!==job.base;
+  st('Ukladám na stránku…');
+  l.file=new File([job.pdf],'lekcia.pdf',{type:'application/pdf'});l.docx=job.b;l.made=1;
+  if(!await publish()){why=$('msg').textContent;reset();throw Error(why)}
+  saving=null;await site.fresh(job.id);toast(two?'Uložené. Medzitým vznikla aj iná verzia, nájdete ju v Úpravách medzi predošlými verziami.':'Uložené. Žiaci uvidia opravu o niekoľko minút.');setTimeout(()=>{if(!saving)toast('')},two?15000:6000)
+ }catch(e){const m=slow(e&&e.message);toast('Oprava zatiaľ nie je uložená: '+m+'. Nezatvárajte stránku.',()=>keepSave(job));pen();return}
+ pen()}
+addEventListener('beforeunload',e=>{if(saving||ed&&edited().length)e.preventDefault()});
+// earlier versions, offered in the edit mode
+const when=a=>new Date(a).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+async function back(l,i){const v=l.v[i];say('Открываю прежнюю версию…',1);try{const b=await wget(v);await word(l,new File([b],'verzia.docx'))}catch(e){say(e&&e.message||'Не получилось открыть прежнюю версию.')}}
+async function down(l,up){try{const b=await wget(l.d),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=l.n+'. '+l.t+'.docx';document.body.append(a);a.click();a.remove()}catch(e){if(up)throw e;say(e&&e.message||'Не получилось скачать Word.')}}
+
+// Slovak check inside the editor (sk.js + slovnik.bin, loaded with the first opened editor). Marks are drawn with highlights, the text itself is not touched.
+let skReady=null,gramT=0,gramSkip=false;const hits=new Map(),HL=window.CSS&&CSS.highlights&&window.Highlight;
+const mine2=()=>{try{return JSON.parse(localStorage.getItem('slovnik'))||[]}catch{return[]}};
+const skLoad=()=>skReady=skReady||(async()=>{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='sk.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const r=await fetch('slovnik.bin');if(!r.ok)throw Error('net');Sk.init(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());mine2().forEach(Sk.learn)})().catch(e=>{skReady=null;throw e});
+const rng=(e,a,b)=>{const r=document.createRange(),w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let at=0,n,s=false;while(n=w.nextNode()){const l=n.length;if(!s&&a<=at+l&&(a<at+l||!l)){r.setStart(n,a-at);s=true}if(s&&b<=at+l){r.setEnd(n,b-at);return r}at+=l}return null};
+function paint(){if(HL){const h=[];for(const[e,l]of hits)if(e.isConnected)for(const x of l){const r=rng(e,x.a,x.b);if(r)h.push(r)}CSS.highlights.set('sk',new Highlight(...h))}
+ const n=[...hits].reduce((s,[e,l])=>s+(e.isConnected?l.length:0),0),b=G('og');b.hidden=!ed;b.textContent=n?'Kontrola: '+n:'Kontrola ✓';b.setAttribute('aria-label',n?`Kontrola textu, upozornenia: ${n}. Ukázať ďalšie`:'Kontrola textu, bez upozornení')}
+const gramEl=e=>{const l=Sk.check(e.textContent).filter(x=>!(e.skip||[]).includes(e.textContent.slice(x.a,x.b)));l.length?hits.set(e,l):hits.delete(e)};
+async function gramOn(){hits.clear();gramSkip=false;G('og').hidden=false;G('og').textContent='Kontrola…';
+ try{await skLoad();const me=ed;for(const e of eps()){if(ed!==me||!me)return;if(!hits.has(e))gramEl(e);if(performance.now()-gramT>30){await new Promise(r=>setTimeout(r));gramT=performance.now()}}paint()}catch{G('og').hidden=true}}
+const gramOff=()=>{hits.clear();if(HL)CSS.highlights.delete('sk');G('om').hidden=G('oa').hidden=true;G('og').hidden=true};
+let soon=0;const pend=new Set();
+function gramSoon(el){gramSkip=false;pend.add(el);G('om').hidden=true;hits.delete(el);clearTimeout(soon);soon=setTimeout(()=>{if(!window.Sk||!ed)return;for(const e of pend)if(e.isConnected)gramEl(e);pend.clear();paint()},600)}
+function tip(e,x){const m=G('om'),r=rng(e,x.a,x.b);if(!r)return;m.replaceChildren();const p=document.createElement('p');p.textContent=x.m;m.append(p);
+ const btn=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=c;b.onmousedown=v=>v.preventDefault();b.onclick=()=>{m.hidden=true;f()};m.append(b)};
+ for(const s of x.s)btn(s.trim()===','||/^, /.test(s)?s:s===' '?'Jedna medzera':s,'w1',()=>{const s1=getSelection();e.focus();s1.removeAllRanges();s1.addRange(rng(e,x.a,x.b));document.execCommand('insertText',false,s);if(e.textContent.slice(x.a,x.a+s.length)!==s){const q=rng(e,x.a,x.b);if(q){q.deleteContents();q.insertNode(document.createTextNode(s))}e.dispatchEvent(new InputEvent('input',{bubbles:true}))}});
+ const w=e.textContent.slice(x.a,x.b);
+ if(/slovníku/.test(x.m))btn('Pridať do slovníka','',()=>{Sk.learn(w);try{localStorage.setItem('slovnik',JSON.stringify([...new Set([...mine2(),w])]))}catch{}for(const y of eps())if(hits.has(y))gramEl(y);paint()});
+ btn('Nechať tak','',()=>{(e.skip=e.skip||[]).push(w);gramEl(e);paint()});
+ m.hidden=false;const q=r.getBoundingClientRect(),h=m.offsetHeight,v=innerHeight;m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,q.left-10))+'px';m.style.top=(q.bottom+h+12>v?Math.max(64,q.top-h-8):q.bottom+8)+'px'}
+G('oc').addEventListener('click',ev=>{const e=ev.target.closest('.ep');G('om').hidden=true;if(!e||!hits.has(e))return;for(const x of hits.get(e)){const r=rng(e,x.a,x.b);if(r&&[...r.getClientRects()].some(q=>ev.clientX>=q.left-3&&ev.clientX<=q.right+3&&ev.clientY>=q.top-3&&ev.clientY<=q.bottom+5))return tip(e,x)}});
+G('oc').addEventListener('scroll',()=>{G('om').hidden=true});
+let gi=-1;const gramNext=l=>{if(!l.length)return;gi=(gi+1)%l.length;const[e,x]=l[gi];e.scrollIntoView({block:'center'});requestAnimationFrame(()=>requestAnimationFrame(()=>tip(e,x)))};
+const gramList=c=>eps().filter(e=>hits.has(e)&&(!c||e.neu||e.textContent!==e.was)).flatMap(e=>hits.get(e).map(x=>[e,x]));
+G('og').addEventListener('click',()=>{G('oa').hidden=true;gramNext(gramList())});
+// before saving: only what she changed herself is asked about
+function gramAsk(){if(gramSkip||!window.Sk)return false;for(const e of pend)if(e.isConnected)gramEl(e);pend.clear();clearTimeout(soon);paint();const n=gramList(1).length;if(!n)return false;G('oa').firstChild.textContent=n===1?'V upravenom texte je 1 upozornenie.':`V upravenom texte sú upozornenia: ${n}.`;G('oa').hidden=false;return true}
+G('oa1').addEventListener('click',()=>{G('oa').hidden=true;gi=-1;gramNext(gramList(1))});G('oa2').addEventListener('click',()=>{G('oa').hidden=true;gramSkip=true;G('oz').click()});
+
+addEventListener('beforeunload',e=>{if(busy||jobs||L&&count())e.preventDefault()});
+
+// the owner's own computer stays signed in: the browser keeps the key made from the password in a form that cannot be read out; the password itself is not stored
+const store=async v=>{try{const d=await new Promise((ok,no)=>{const r=indexedDB.open('upravy',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return await new Promise((ok,no)=>{const t=d.transaction('k',v===undefined?'readonly':'readwrite').objectStore('k'),r=v===undefined?t.get('me'):v?t.put(v,'me'):t.delete('me');r.onsuccess=()=>{d.close();ok(r.result)};r.onerror=()=>no(r.error)})}catch{return null}};
+const leave=()=>{say('');teach=false;document.getElementById('cab').hidden=false;show('app');pen();draw();scrollTo(0,0)};
+const me=(async()=>{const c=await store();if(!c||!c.k)return false;let best=null;
+ for(const v of[await online().catch(()=>null),local()])if(v)try{const s=JSON.parse(new TextDecoder().decode(await dec(c.k,un(v.box))));if(!best||s.at>best.at)best=s}catch{}
+ if(!best)return false;S=best;cab=c;quiet=teach=true;
+ try{await load();quiet=false;if(!L)throw 0;say('');pen();return true}catch{quiet=teach=false;L=undefined;say('');toast('Prihlásenie na úpravy sa nepodarilo. Otvorte Úpravy a prihláste sa znova.');setTimeout(()=>toast(''),8000);return false}})();
+const run=(id,f)=>$(id).addEventListener('submit',async e=>{e.preventDefault();const b=[...$(id).querySelectorAll('button')];b.forEach(x=>x.disabled=true);say('');try{await f()}catch(x){say(x&&x.message||'Не получилось войти.')}b.forEach(x=>x.disabled=false)});
+$('c1').value=words(5);$('c1n').addEventListener('click',()=>{$('c1').value=words(5)});
+run('first',async()=>{const t=$('t').value.trim();if(!/^(github_pat_|ghp_)\w+$/.test(t))throw Error('Это не похоже на ключ GitHub. Он начинается с github_pat_.');
+ const c1=$('c1').value.trim();if(norm(c1).length<25||new Set(c1.split(/[\s,.-]+/).map(norm).filter(w=>w.length>2)).size<5)throw Error('Для вашего пароля нужно не меньше 5 разных слов, вместе от 25 букв. Например: '+words(5));
+ S={t,w:S.w};const salt=rnd(16);cab={salt,k:await derive(who($('m1').value,$('c1').value),salt,N)};dirty=true;await load();$('t').value=''});
+run('login',async()=>{
+ let net=null,why;try{net=await online()}catch(e){why=e}
+ let best=null;for(const v of[net,local()])if(v){const salt=un(v.salt),k=await derive(who($('m2').value,$('c2').value),salt,v.n);try{const s=JSON.parse(new TextDecoder().decode(await dec(k,un(v.box))));if(!best||s.at>best.s.at)best={s,cab:{salt,k}}}catch{}}
+ if(!best)throw why||Error('Имейл или пароль неверный.');
+ S=best.s;cab=best.cab;await store($('rem').checked?cab:null);try{await load()}catch(e){if(!e.key)throw e;$('m1').value=$('m2').value;show('first');throw e}$('c2').value='';if(!$('app').hidden&&toTeach())toast('Ste prihlásená. Otvorte lekciu a ťuknite na Opraviť text.'),setTimeout(()=>toast(''),6000)});
+run('ask',async()=>{S.p=$('p1').value.trim();dirty=true;await openLock()});
+$('forget').addEventListener('click',()=>{say('');show('first')});
+$('end').addEventListener('click',async()=>{await store(null);location.href='./'});
+site.edit=()=>{if(B.contains('edit'))draw()};
+const start=async()=>{if(location.hash!=='#upravy'||B.contains('edit')||teach&&!quiet)return;if(await me){if(location.hash==='#upravy')leave();return}if(location.hash!=='#upravy'||B.contains('edit'))return;document.getElementById('cab').hidden=false;show('');let has=local();if(!has)try{has=await online()}catch{has=1}if(location.hash==='#upravy'&&!B.contains('edit')){show(has?'login':'first');document.getElementById('cab').scrollIntoView()}};
+addEventListener('hashchange',()=>{if(location.hash==='#upravy'&&teach){if(saving||ed){history.replaceState(null,'',location.pathname);return}me.then(leave);return}if(location.hash!=='#upravy'&&B.contains('pre')){B.remove('pre');document.getElementById('cab').hidden=true}start()});start();
+}
+</script></body></html>
